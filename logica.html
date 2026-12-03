@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <link rel="icon" type="image/x-icon" href="favicon-plataforma.ico">
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Trilha 2 — Lógica | Green Team</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            min-height: 100vh;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 15% 80%,
+                    rgba(0, 168, 107, 0.07),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 85% 20%,
+                    rgba(0, 123, 255, 0.08),
+                    transparent 30%
+                ),
+                #050B12;
+
+            color: #FFFFFF;
+
+            overflow-x: hidden;
+        }
+
+
+        /* =========================
+           QUADRADOS AZUIS
+        ========================= */
+
+        .pixel {
+            position: fixed;
+
+            width: 18px;
+            height: 18px;
+
+            background: #087CFF;
+
+            opacity: 0.65;
+
+            z-index: 0;
+
+            pointer-events: none;
+        }
+
+        .pixel.soft {
+            opacity: 0.25;
+        }
+
+        .pixel.green {
+            background: #00A86B;
+
+            opacity: 0.35;
+        }
+
+
+        .p1 {
+            top: 80px;
+            left: 0;
+        }
+
+        .p2 {
+            top: 98px;
+            left: 18px;
+        }
+
+        .p3 {
+            top: 116px;
+            left: 36px;
+        }
+
+        .p4 {
+            top: 134px;
+            left: 18px;
+        }
+
+        .p5 {
+            top: 80px;
+            left: 54px;
+        }
+
+        .p6 {
+            top: 152px;
+            left: 0;
+        }
+
+
+        .p7 {
+            right: 0;
+            bottom: 70px;
+        }
+
+        .p8 {
+            right: 18px;
+            bottom: 88px;
+        }
+
+        .p9 {
+            right: 36px;
+            bottom: 106px;
+        }
+
+        .p10 {
+            right: 18px;
+            bottom: 124px;
+        }
+
+        .p11 {
+            right: 54px;
+            bottom: 70px;
+        }
+
+        .p12 {
+            right: 0;
+            bottom: 142px;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        nav {
+            height: 58px;
+
+            background: #07111F;
+
+            border-bottom: 1px solid #1E293B;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            position: relative;
+
+            z-index: 10;
+        }
+
+
+        .logo {
+            color: #FFFFFF;
+
+            text-decoration: none;
+
+            font-size: 18px;
+
+            font-weight: 800;
+        }
+
+
+        .logo span {
+            color: #087CFF;
+        }
+
+
+        .nav-link {
+            color: #CBD5E1;
+
+            text-decoration: none;
+
+            font-size: 12px;
+
+            transition: 0.2s;
+        }
+
+
+        .nav-link:hover {
+            color: #FFFFFF;
+        }
+
+
+        /* =========================
+           CONTEÚDO
+        ========================= */
+
+        main {
+            width: 100%;
+
+            max-width: 1000px;
+
+            margin: 0 auto;
+
+            padding: 36px 20px 70px;
+
+            position: relative;
+
+            z-index: 1;
+        }
+
+
+        /* =========================
+           CABEÇALHO
+        ========================= */
+
+        .header-card {
+            background: #0B1522;
+
+            border: 1px solid #1E293B;
+
+            border-radius: 13px;
+
+            padding: 30px;
+
+            margin-bottom: 20px;
+
+            box-shadow:
+                0 15px 45px rgba(0, 0, 0, 0.25);
+        }
+
+
+        .tag {
+            display: inline-block;
+
+            background: rgba(8, 124, 255, 0.12);
+
+            border: 1px solid rgba(8, 124, 255, 0.25);
+
+            color: #4DA3FF;
+
+            border-radius: 20px;
+
+            padding: 6px 11px;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.4px;
+
+            margin-bottom: 13px;
+        }
+
+
+        .header-card h1 {
+            font-size: 27px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .header-card p {
+            color: #94A3B8;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           PROGRESSO
+        ========================= */
+
+        .progress-card {
+            background: #0B1522;
+
+            border: 1px solid #1E293B;
+
+            border-radius: 13px;
+
+            padding: 22px;
+
+            margin-bottom: 28px;
+        }
+
+
+        .progress-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 10px;
+        }
+
+
+        .progress-title {
+            font-size: 13px;
+
+            font-weight: 700;
+        }
+
+
+        .progress-percent {
+            color: #087CFF;
+
+            font-size: 13px;
+
+            font-weight: 800;
+        }
+
+
+        .progress-bar {
+            width: 100%;
+
+            height: 8px;
+
+            background: #1E293B;
+
+            border-radius: 10px;
+
+            overflow: hidden;
+        }
+
+
+        .progress-fill {
+            height: 100%;
+
+            width: 0%;
+
+            background: linear-gradient(
+                90deg,
+                #087CFF,
+                #00A86B
+            );
+
+            border-radius: 10px;
+
+            transition: width 0.5s ease;
+        }
+
+
+        /* =========================
+           TÍTULO
+        ========================= */
+
+        .section-title {
+            font-size: 20px;
+
+            margin-bottom: 15px;
+        }
+
+
+        /* =========================
+           AULAS
+        ========================= */
+
+        .lessons {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 16px;
+        }
+
+
+        .lesson-card {
+            background: #0B1522;
+
+            border: 1px solid #1E293B;
+
+            border-radius: 12px;
+
+            padding: 23px;
+
+            min-height: 210px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            transition: 0.2s;
+        }
+
+
+        .lesson-card:hover {
+            border-color: #087CFF;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 12px 35px rgba(0, 123, 255, 0.08);
+        }
+
+
+        .lesson-number {
+            color: #087CFF;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.5px;
+
+            margin-bottom: 9px;
+        }
+
+
+        .lesson-card h3 {
+            color: #FFFFFF;
+
+            font-size: 18px;
+
+            margin-bottom: 9px;
+        }
+
+
+        .lesson-card p {
+            color: #94A3B8;
+
+            font-size: 12px;
+
+            line-height: 1.55;
+
+            margin-bottom: 17px;
+        }
+
+
+        .status {
+            display: inline-block;
+
+            width: fit-content;
+
+            padding: 6px 10px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            margin-bottom: 12px;
+        }
+
+
+        .status.available {
+            background: rgba(0, 168, 107, 0.12);
+
+            color: #00C985;
+
+            border: 1px solid rgba(0, 168, 107, 0.20);
+        }
+
+
+        .status.coming {
+            background: rgba(100, 116, 139, 0.12);
+
+            color: #64748B;
+
+            border: 1px solid rgba(100, 116, 139, 0.20);
+        }
+
+
+        .lesson-button {
+            display: inline-block;
+
+            width: fit-content;
+
+            margin-top: auto;
+
+            padding: 9px 14px;
+
+            border-radius: 7px;
+
+            background: #087CFF;
+
+            color: #FFFFFF;
+
+            text-decoration: none;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            transition: 0.2s;
+        }
+
+
+        .lesson-button:hover {
+            background: #0069D9;
+
+            transform: translateY(-1px);
+        }
+
+
+        .lesson-button.disabled {
+            background: #172235;
+
+            color: #64748B;
+
+            cursor: not-allowed;
+
+            pointer-events: none;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            min-height: 58px;
+
+            background: #07111F;
+
+            border-top: 1px solid #1E293B;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #64748B;
+
+            font-size: 11px;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        /* =========================
+           RESPONSIVO
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            .lessons {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 0 20px;
+            }
+
+            main {
+                padding-top: 25px;
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .logo {
+                font-size: 16px;
+            }
+
+            .header-card {
+                padding: 23px;
+            }
+
+            .header-card h1 {
+                font-size: 23px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- QUADRADOS DECORATIVOS -->
+
+    <div class="pixel p1"></div>
+    <div class="pixel soft p2"></div>
+    <div class="pixel p3"></div>
+    <div class="pixel soft p4"></div>
+    <div class="pixel p5"></div>
+    <div class="pixel green p6"></div>
+
+    <div class="pixel p7"></div>
+    <div class="pixel soft p8"></div>
+    <div class="pixel p9"></div>
+    <div class="pixel soft p10"></div>
+    <div class="pixel p11"></div>
+    <div class="pixel green p12"></div>
+
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <a
+            href="area-aluno.html"
+            class="logo"
+        >
+            GREEN <span>TEAM</span>
+        </a>
+
+
+        <a
+            href="area-aluno.html"
+            class="nav-link"
+        >
+            Área do aluno
+        </a>
+
+    </nav>
+
+
+    <!-- CONTEÚDO -->
+
+    <main>
+
+
+        <!-- CABEÇALHO -->
+
+        <section class="header-card">
+
+            <span class="tag">
+                TRILHA 2
+            </span>
+
+
+            <h1>
+                Lógica
+            </h1>
+
+
+            <p>
+                Desenvolva seu raciocínio lógico e construa
+                uma base para programação, análise e dados.
+            </p>
+
+        </section>
+
+
+
+        <!-- PROGRESSO -->
+
+        <section class="progress-card">
+
+            <div class="progress-header">
+
+                <span class="progress-title">
+                    Seu progresso
+                </span>
+
+
+                <span
+                    class="progress-percent"
+                    id="progressPercent"
+                >
+                    0%
+                </span>
+
+            </div>
+
+
+            <div class="progress-bar">
+
+                <div
+                    class="progress-fill"
+                    id="progressFill"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+
+        <h2 class="section-title">
+            Aulas
+        </h2>
+
+
+
+        <!-- AULAS -->
+
+        <section class="lessons">
+
+
+            <!-- AULA 1 -->
+
+            <article class="lesson-card">
+
+                <span class="lesson-number">
+                    AULA 1
+                </span>
+
+
+                <h3>
+                    Lógica
+                </h3>
+
+
+                <p>
+                    Introdução ao raciocínio lógico,
+                    conceitos fundamentais e construção
+                    de uma base para resolução de problemas.
+                </p>
+
+
+                <span class="status available">
+                    Disponível
+                </span>
+
+
+                <a
+                    href="aula1-logica.html"
+                    class="lesson-button"
+                >
+                    Acessar aula
+                </a>
+
+            </article>
+
+
+
+            <!-- AULA 2 -->
+
+            <article class="lesson-card">
+
+                <span class="lesson-number">
+                    AULA 2
+                </span>
+
+
+                <h3>
+                    Lógica
+                </h3>
+
+
+                <p>
+                    Continuação dos estudos de lógica,
+                    desenvolvendo o raciocínio e a resolução
+                    de problemas.
+                </p>
+
+
+                <span class="status coming">
+                    Em breve
+                </span>
+
+
+                <a
+                    href="#"
+                    class="lesson-button disabled"
+                >
+                    Em breve
+                </a>
+
+            </article>
+
+
+
+            <!-- AULA 3 -->
+
+            <article class="lesson-card">
+
+                <span class="lesson-number">
+                    AULA 3
+                </span>
+
+
+                <h3>
+                    Lógica
+                </h3>
+
+
+                <p>
+                    Aplicação dos conceitos de lógica na
+                    resolução de problemas e construção
+                    do raciocínio computacional.
+                </p>
+
+
+                <span class="status coming">
+                    Em breve
+                </span>
+
+
+                <a
+                    href="#"
+                    class="lesson-button disabled"
+                >
+                    Em breve
+                </a>
+
+            </article>
+
+
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        Plataforma de Estudos — GTHC
+    </footer>
+
+
+
+    <!-- SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="supabase.js"></script>
+
+
+    <script>
+
+        const AULAS_LOGICA = [
+            "aula1-logica",
+            "aula2-logica",
+            "aula3-logica"
+        ];
+
+
+        async function carregarProgresso() {
+
+            const {
+                data: {
+                    session
+                }
+            } = await supabaseClient
+                .auth
+                .getSession();
+
+
+            if (!session) {
+
+                window.location.href =
+                    "login.html";
+
+                return;
+
+            }
+
+
+            const {
+                data,
+                error
+            } = await supabaseClient
+                .from("progress")
+                .select(
+                    "lesson_id, completed"
+                )
+                .eq(
+                    "user_id",
+                    session.user.id
+                );
+
+
+            if (error) {
+
+                console.error(
+                    "Erro ao carregar progresso:",
+                    error
+                );
+
+                return;
+
+            }
+
+
+            const concluidas =
+                (data || []).filter(
+                    item =>
+                        item.completed === true &&
+                        AULAS_LOGICA.includes(
+                            item.lesson_id
+                        )
+                ).length;
+
+
+            const percentual =
+                Math.round(
+                    (concluidas /
+                        AULAS_LOGICA.length) *
+                    100
+                );
+
+
+            document.getElementById(
+                "progressPercent"
+            ).textContent =
+                `${percentual}%`;
+
+
+            document.getElementById(
+                "progressFill"
+            ).style.width =
+                `${percentual}%`;
+
+        }
+
+
+        carregarProgresso();
+
+    </script>
+
+
+</body>
+
+</html>

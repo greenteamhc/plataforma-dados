@@ -6,159 +6,147 @@
     <link rel="icon" type="image/x-icon" href="favicon-plataforma.ico">
 
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Aula 1 — Lógica | Green Team</title>
-
-    <!-- SUPABASE -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase.js"></script>
 
 
     <style>
 
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
-        }
-
-
-        :root {
-
-            --blue: #007BFF;
-            --blue-hover: #0069D9;
-
-            --green: #00A86B;
-
-            --navy: #07111F;
-            --navy-light: #0A1728;
-
-            --background: #050D16;
-
-            --card: #091625;
-            --card-light: #0C1A2B;
-
-            --text: #F8FAFC;
-            --text-secondary: #94A3B8;
-
-            --border: #1B3048;
-
-            --soft-blue: #0B2440;
+            box-sizing: border-box;
         }
 
 
         body {
+            min-height: 100vh;
 
             font-family: Arial, Helvetica, sans-serif;
 
-            background: var(--background);
+            background:
+                radial-gradient(
+                    circle at 15% 80%,
+                    rgba(0, 168, 107, 0.07),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 85% 20%,
+                    rgba(0, 123, 255, 0.08),
+                    transparent 30%
+                ),
+                #050B12;
 
-            color: var(--text);
-
-            min-height: 100vh;
-
-            line-height: 1.5;
-
-            position: relative;
+            color: #FFFFFF;
 
             overflow-x: hidden;
         }
 
 
-        /* ========================================
-           DECORAÇÃO GREEN TEAM
-        ======================================== */
+        /* =========================
+           QUADRADOS AZUIS
+        ========================= */
 
-        body::before,
-        body::after {
-
-            content: "";
-
+        .pixel {
             position: fixed;
 
-            width: 12px;
-            height: 12px;
+            width: 18px;
+            height: 18px;
 
-            background: var(--blue);
+            background: #087CFF;
+
+            opacity: 0.65;
 
             z-index: 0;
 
             pointer-events: none;
         }
 
+        .pixel.soft {
+            opacity: 0.25;
+        }
 
-        body::before {
+        .pixel.green {
+            background: #00A86B;
 
-            top: 66px;
+            opacity: 0.35;
+        }
+
+
+        .p1 {
+            top: 80px;
             left: 0;
+        }
 
-            box-shadow:
+        .p2 {
+            top: 98px;
+            left: 18px;
+        }
 
-                24px 0 var(--blue),
-                48px 0 var(--blue),
-                72px 0 var(--blue),
-                96px 0 var(--blue),
-                120px 0 var(--navy),
+        .p3 {
+            top: 116px;
+            left: 36px;
+        }
 
-                0 24px var(--blue),
-                24px 24px var(--navy),
-                48px 24px var(--blue),
-                72px 24px var(--blue),
-                96px 24px var(--navy),
+        .p4 {
+            top: 134px;
+            left: 18px;
+        }
 
-                0 48px var(--navy),
-                24px 48px var(--blue),
-                48px 48px var(--blue),
-                72px 48px var(--navy),
+        .p5 {
+            top: 80px;
+            left: 54px;
+        }
 
-                0 72px var(--green),
-                24px 72px var(--navy),
-                48px 72px var(--navy);
+        .p6 {
+            top: 152px;
+            left: 0;
         }
 
 
-        body::after {
-
+        .p7 {
             right: 0;
-            bottom: 66px;
+            bottom: 70px;
+        }
 
-            box-shadow:
+        .p8 {
+            right: 18px;
+            bottom: 88px;
+        }
 
-                -24px 0 var(--blue),
-                -48px 0 var(--blue),
-                -72px 0 var(--blue),
-                -96px 0 var(--blue),
-                -120px 0 var(--navy),
+        .p9 {
+            right: 36px;
+            bottom: 106px;
+        }
 
-                0 -24px var(--blue),
-                -24px -24px var(--navy),
-                -48px -24px var(--blue),
-                -72px -24px var(--blue),
-                -96px -24px var(--navy),
+        .p10 {
+            right: 18px;
+            bottom: 124px;
+        }
 
-                0 -48px var(--navy),
-                -24px -48px var(--blue),
-                -48px -48px var(--blue),
-                -72px -48px var(--navy),
+        .p11 {
+            right: 54px;
+            bottom: 70px;
+        }
 
-                0 -72px var(--green),
-                -24px -72px var(--navy),
-                -48px -72px var(--navy);
+        .p12 {
+            right: 0;
+            bottom: 142px;
         }
 
 
-        /* ========================================
+        /* =========================
            NAVBAR
-        ======================================== */
+        ========================= */
 
         nav {
+            height: 58px;
 
-            height: 48px;
+            background: #07111F;
 
-            background: var(--navy);
-
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid #1E293B;
 
             display: flex;
 
@@ -175,26 +163,23 @@
 
 
         .logo {
-
             color: #FFFFFF;
 
             text-decoration: none;
 
-            font-size: 16px;
+            font-size: 18px;
 
-            font-weight: 700;
+            font-weight: 800;
         }
 
 
         .logo span {
-
-            color: var(--blue);
+            color: #087CFF;
         }
 
 
         .nav-link {
-
-            color: var(--text-secondary);
+            color: #CBD5E1;
 
             text-decoration: none;
 
@@ -205,434 +190,386 @@
 
 
         .nav-link:hover {
-
-            color: var(--blue);
+            color: #FFFFFF;
         }
 
 
-        /* ========================================
-           CONTAINER
-        ======================================== */
+        /* =========================
+           CONTEÚDO
+        ========================= */
 
-        .container {
+        main {
+            width: 100%;
 
-            width: min(765px, 92%);
+            max-width: 1000px;
 
             margin: 0 auto;
 
-            padding: 32px 0 60px;
+            padding: 36px 20px 70px;
 
             position: relative;
 
-            z-index: 2;
+            z-index: 1;
         }
 
 
-        /* ========================================
-           VOLTAR
-        ======================================== */
+        /* =========================
+           CABEÇALHO
+        ========================= */
 
-        .back-link {
+        .header-card {
+            background: #0B1522;
 
-            display: inline-block;
+            border: 1px solid #1E293B;
 
-            color: var(--blue);
+            border-radius: 13px;
 
-            text-decoration: none;
+            padding: 30px;
 
-            font-size: 12px;
+            margin-bottom: 20px;
 
-            font-weight: 600;
-
-            margin-bottom: 16px;
-        }
-
-
-        .back-link:hover {
-
-            color: #3FA0FF;
-        }
-
-
-        /* ========================================
-           CARDS
-        ======================================== */
-
-        .card {
-
-            background: var(--card);
-
-            border: 1px solid var(--border);
-
-            border-radius: 10px;
-
-            padding: 20px;
-
-            margin-bottom: 16px;
-        }
-
-
-        /* ========================================
-           HEADER
-        ======================================== */
-
-        .lesson-header {
-
-            padding: 24px;
+            box-shadow:
+                0 15px 45px rgba(0, 0, 0, 0.25);
         }
 
 
         .tag {
-
             display: inline-block;
 
-            padding: 5px 10px;
+            background: rgba(8, 124, 255, 0.12);
 
-            border: 1px solid var(--blue);
+            border: 1px solid rgba(8, 124, 255, 0.25);
+
+            color: #4DA3FF;
 
             border-radius: 20px;
 
-            color: var(--blue);
+            padding: 6px 11px;
 
-            font-size: 9px;
+            font-size: 10px;
 
-            font-weight: 700;
+            font-weight: 800;
 
-            text-transform: uppercase;
+            letter-spacing: 0.4px;
 
-            margin-bottom: 10px;
+            margin-bottom: 13px;
         }
 
 
-        .lesson-header h1 {
+        .header-card h1 {
+            font-size: 27px;
 
-            font-size: 23px;
+            margin-bottom: 8px;
+        }
 
-            line-height: 1.2;
+
+        .header-card p {
+            color: #94A3B8;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           CARDS
+        ========================= */
+
+        .card {
+            background: #0B1522;
+
+            border: 1px solid #1E293B;
+
+            border-radius: 13px;
+
+            padding: 25px;
+
+            margin-bottom: 18px;
+
+            box-shadow:
+                0 12px 35px rgba(0, 0, 0, 0.18);
+        }
+
+
+        .card h2 {
+            font-size: 18px;
+
+            margin-bottom: 16px;
+
+            color: #FFFFFF;
+        }
+
+
+        .card h3 {
+            font-size: 14px;
+
+            color: #FFFFFF;
+
+            margin-top: 18px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .card p {
+            color: #94A3B8;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           TÓPICOS
+        ========================= */
+
+        .topics {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 10px;
+
+            list-style: none;
+        }
+
+
+        .topics li {
+            background: #07111F;
+
+            border: 1px solid #1E293B;
+
+            border-radius: 8px;
+
+            padding: 12px 14px;
+
+            color: #CBD5E1;
+
+            font-size: 12px;
+
+            line-height: 1.4;
+        }
+
+
+        .topics li::before {
+            content: "✓";
+
+            color: #00A86B;
+
+            font-weight: bold;
+
+            margin-right: 8px;
+        }
+
+
+        /* =========================
+           MATERIAIS
+        ========================= */
+
+        .materials {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 12px;
+        }
+
+
+        .material {
+            background: #07111F;
+
+            border: 1px solid #1E293B;
+
+            border-radius: 10px;
+
+            padding: 17px;
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+
+        .material-title {
+            color: #FFFFFF;
+
+            font-size: 13px;
+
+            font-weight: 700;
 
             margin-bottom: 7px;
         }
 
 
-        .lesson-header p {
-
-            color: var(--text-secondary);
+        .material-description {
+            color: #64748B;
 
             font-size: 11px;
-        }
 
-
-        /* ========================================
-           TÍTULOS
-        ======================================== */
-
-        .section-title {
-
-            font-size: 16px;
+            line-height: 1.5;
 
             margin-bottom: 14px;
         }
 
 
-        /* ========================================
-           CONTEÚDOS
-        ======================================== */
-
-        .topics {
-
-            display: grid;
-
-            grid-template-columns: 1fr 1fr;
-
-            gap: 8px;
-        }
-
-
-        .topic {
-
-            background: #071321;
-
-            border: 1px solid var(--border);
-
-            border-radius: 7px;
-
-            padding: 9px 10px;
-
-            color: #CBD5E1;
-
-            font-size: 10px;
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 8px;
-        }
-
-
-        .topic::before {
-
-            content: "✓";
-
-            color: var(--green);
-
-            font-weight: bold;
-
-            font-size: 12px;
-        }
-
-
-        /* ========================================
-           MATERIAIS
-        ======================================== */
-
-        .material-list {
-
-            display: flex;
-
-            flex-direction: column;
-
-            gap: 9px;
-        }
-
-
-        .material {
-
-            background: #071321;
-
-            border: 1px solid var(--border);
-
-            border-radius: 7px;
-
-            padding: 11px 13px;
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-
-            gap: 15px;
-        }
-
-
-        .material-info strong {
-
-            display: block;
-
-            font-size: 11px;
-
-            margin-bottom: 2px;
-        }
-
-
-        .material-info span {
-
-            color: var(--text-secondary);
-
-            font-size: 9px;
-        }
-
-
-        /* ========================================
-           BOTÕES
-        ======================================== */
-
-        .button {
-
+        .material-button {
             display: inline-block;
 
-            background: var(--blue);
+            margin-top: auto;
 
-            color: white;
-
-            border: none;
-
-            border-radius: 6px;
+            width: fit-content;
 
             padding: 8px 12px;
 
+            border-radius: 7px;
+
+            background: #087CFF;
+
+            color: #FFFFFF;
+
             text-decoration: none;
 
-            font-size: 10px;
+            font-size: 11px;
 
             font-weight: 700;
 
-            cursor: pointer;
-
             transition: 0.2s;
-
-            white-space: nowrap;
         }
 
 
-        .button:hover {
-
-            background: var(--blue-hover);
+        .material-button:hover {
+            background: #0069D9;
 
             transform: translateY(-1px);
         }
 
 
-        /* ========================================
-           ENTREGA
-        ======================================== */
+        /* =========================
+           ATIVIDADE
+        ========================= */
 
-        .submission {
+        .activity-card {
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(8, 124, 255, 0.10),
+                    rgba(0, 168, 107, 0.07)
+                );
 
-            text-align: center;
+            border: 1px solid #1E3A5F;
 
-            padding: 24px;
+            border-radius: 13px;
+
+            padding: 25px;
+
+            margin-top: 22px;
+
+            margin-bottom: 18px;
         }
 
 
-        .submission h2 {
+        .activity-card h2 {
+            font-size: 18px;
 
-            font-size: 17px;
-
-            margin-bottom: 7px;
+            margin-bottom: 8px;
         }
 
 
-        .submission p {
+        .activity-card p {
+            color: #94A3B8;
 
-            color: var(--text-secondary);
+            font-size: 12px;
 
-            font-size: 10px;
+            line-height: 1.6;
 
-            margin-bottom: 15px;
+            margin-bottom: 18px;
         }
 
 
-        .upload-area {
-
-            background: #071321;
-
-            border: 1px dashed var(--border);
-
-            border-radius: 8px;
-
-            padding: 20px;
-
-            margin-top: 15px;
-
-            margin-bottom: 15px;
-        }
-
-
-        .upload-area input {
-
-            color: var(--text-secondary);
-
-            font-size: 10px;
-
-            max-width: 100%;
-        }
-
-
-        .submit-button {
-
-            background: var(--green);
-
-            color: white;
-
-            border: none;
-
-            border-radius: 6px;
+        .activity-button {
+            display: inline-block;
 
             padding: 10px 18px;
 
-            font-size: 10px;
+            border-radius: 7px;
+
+            background: #087CFF;
+
+            color: #FFFFFF;
+
+            text-decoration: none;
+
+            font-size: 12px;
 
             font-weight: 700;
-
-            cursor: pointer;
 
             transition: 0.2s;
         }
 
 
-        .submit-button:hover {
-
-            opacity: 0.9;
+        .activity-button:hover {
+            background: #0069D9;
 
             transform: translateY(-1px);
         }
 
 
-        .submit-button:disabled {
-
-            opacity: 0.6;
-
-            cursor: not-allowed;
-
-            transform: none;
-        }
-
-
-        #submissionMessage {
-
-            margin-top: 12px;
-
-            font-size: 10px;
-        }
-
-
-        .success {
-
-            color: #34D399;
-        }
-
-
-        .error {
-
-            color: #F87171;
-        }
-
-
-        /* ========================================
+        /* =========================
            CONCLUSÃO
-        ======================================== */
+        ========================= */
 
-        .completion {
+        .completion-card {
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(8, 124, 255, 0.10),
+                    rgba(0, 168, 107, 0.07)
+                );
+
+            border: 1px solid #1E3A5F;
+
+            border-radius: 13px;
+
+            padding: 25px;
 
             text-align: center;
 
-            padding: 24px;
+            margin-top: 22px;
         }
 
 
-        .completion h2 {
+        .completion-card h2 {
+            font-size: 18px;
 
-            font-size: 17px;
-
-            margin-bottom: 7px;
+            margin-bottom: 8px;
         }
 
 
-        .completion p {
+        .completion-card p {
+            color: #94A3B8;
 
-            color: var(--text-secondary);
+            font-size: 12px;
 
-            font-size: 10px;
-
-            margin-bottom: 15px;
+            margin-bottom: 18px;
         }
 
 
         .complete-button {
-
-            background: var(--green);
-
-            color: white;
-
             border: none;
 
-            border-radius: 6px;
+            background: #087CFF;
 
-            padding: 10px 18px;
+            color: #FFFFFF;
 
-            font-size: 10px;
+            padding: 11px 20px;
+
+            border-radius: 7px;
+
+            font-size: 12px;
 
             font-weight: 700;
 
@@ -643,93 +580,120 @@
 
 
         .complete-button:hover {
-
-            opacity: 0.9;
+            background: #0069D9;
 
             transform: translateY(-1px);
         }
 
 
         .complete-button.completed {
-
-            background: #14532D;
-
-            color: #86EFAC;
+            background: #00A86B;
 
             cursor: default;
         }
 
 
-        #message {
-
+        #status {
             margin-top: 12px;
 
-            font-size: 10px;
+            font-size: 12px;
+
+            color: #00C985;
         }
 
 
-        /* ========================================
-           RESPONSIVIDADE
-        ======================================== */
+        /* =========================
+           VOLTAR
+        ========================= */
 
-        @media (max-width: 650px) {
+        .back-link {
+            display: inline-block;
 
-            nav {
+            margin-bottom: 18px;
 
-                padding: 0 5%;
-            }
+            color: #4DA3FF;
 
+            text-decoration: none;
 
-            .container {
+            font-size: 12px;
 
-                width: 92%;
-
-                padding-top: 25px;
-            }
+            font-weight: 600;
+        }
 
 
-            .topics {
+        .back-link:hover {
+            color: #FFFFFF;
+        }
 
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            min-height: 58px;
+
+            background: #07111F;
+
+            border-top: 1px solid #1E293B;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #64748B;
+
+            font-size: 11px;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        /* =========================
+           RESPONSIVO
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            .materials {
                 grid-template-columns: 1fr;
             }
 
-
-            .material {
-
-                align-items: flex-start;
-
-                flex-direction: column;
+            .topics {
+                grid-template-columns: 1fr;
             }
 
-
-            .material .button {
-
-                width: 100%;
-
-                text-align: center;
+            nav {
+                padding: 0 20px;
             }
 
-
-            .lesson-header h1 {
-
-                font-size: 20px;
+            main {
+                padding-top: 25px;
             }
 
+        }
 
-            body::before {
 
-                transform: scale(0.7);
+        @media (max-width: 500px) {
 
-                transform-origin: top left;
+            .logo {
+                font-size: 16px;
             }
 
-
-            body::after {
-
-                transform: scale(0.7);
-
-                transform-origin: bottom right;
+            .header-card,
+            .card,
+            .activity-card {
+                padding: 20px;
             }
+
+            .header-card h1 {
+                font-size: 23px;
+            }
+
         }
 
     </style>
@@ -740,17 +704,39 @@
 <body>
 
 
-    <!-- ========================================
-         NAVBAR
-    ======================================== -->
+    <!-- QUADRADOS DECORATIVOS -->
+
+    <div class="pixel p1"></div>
+    <div class="pixel soft p2"></div>
+    <div class="pixel p3"></div>
+    <div class="pixel soft p4"></div>
+    <div class="pixel p5"></div>
+    <div class="pixel green p6"></div>
+
+    <div class="pixel p7"></div>
+    <div class="pixel soft p8"></div>
+    <div class="pixel p9"></div>
+    <div class="pixel soft p10"></div>
+    <div class="pixel p11"></div>
+    <div class="pixel green p12"></div>
+
+
+    <!-- NAVBAR -->
 
     <nav>
 
-        <a href="index.html" class="logo">
+        <a
+            href="area-aluno.html"
+            class="logo"
+        >
             GREEN <span>TEAM</span>
         </a>
 
-        <a href="area-aluno.html" class="nav-link">
+
+        <a
+            href="area-aluno.html"
+            class="nav-link"
+        >
             Área do aluno
         </a>
 
@@ -758,84 +744,79 @@
 
 
 
-    <!-- ========================================
-         CONTEÚDO
-    ======================================== -->
-
-    <main class="container">
+    <main>
 
 
-        <a href="area-aluno.html" class="back-link">
-            ← Voltar para Área do aluno
+        <!-- VOLTAR -->
+
+        <a
+            href="logica.html"
+            class="back-link"
+        >
+            ← Voltar para Trilha 2 — Lógica
         </a>
 
 
 
-        <!-- HEADER -->
+        <!-- CABEÇALHO -->
 
-        <section class="card lesson-header">
+        <section class="header-card">
 
             <span class="tag">
-                Trilha 2 • Aula 1
+                TRILHA 2 • AULA 1
             </span>
+
 
             <h1>
                 Lógica
             </h1>
 
+
             <p>
-                Introdução aos fundamentos de lógica matemática e
-                raciocínio lógico para programação e análise de dados.
+                Desenvolva seu raciocínio lógico e construa
+                uma base para programação, análise e resolução de problemas.
             </p>
 
         </section>
 
 
 
-        <!-- CONTEÚDOS -->
+        <!-- CONTEÚDO DA AULA -->
 
         <section class="card">
 
-            <h2 class="section-title">
+            <h2>
                 O que você vai aprender
             </h2>
 
 
-            <div class="topics">
+            <ul class="topics">
 
-                <div class="topic">
-                    Fundamentos da lógica
-                </div>
+                <li>
+                    Fundamentos de lógica
+                </li>
 
-                <div class="topic">
-                    Proposições
-                </div>
-
-                <div class="topic">
+                <li>
                     Raciocínio lógico
-                </div>
+                </li>
 
-                <div class="topic">
-                    Operadores lógicos
-                </div>
+                <li>
+                    Estruturação de problemas
+                </li>
 
-                <div class="topic">
-                    Condições
-                </div>
+                <li>
+                    Organização do pensamento
+                </li>
 
-                <div class="topic">
-                    Negação
-                </div>
+                <li>
+                    Resolução de problemas
+                </li>
 
-                <div class="topic">
-                    Relações entre proposições
-                </div>
+                <li>
+                    Base para programação
+                </li>
 
-                <div class="topic">
-                    Aplicações em programação
-                </div>
-
-            </div>
+            </ul>
 
         </section>
 
@@ -845,37 +826,33 @@
 
         <section class="card">
 
-            <h2 class="section-title">
+            <h2>
                 Materiais da aula
             </h2>
 
 
-            <div class="material-list">
+
+            <div class="materials">
 
 
                 <!-- SLIDES -->
 
                 <div class="material">
 
-                    <div class="material-info">
-
-                        <strong>
-                            📊 Slides da Trilha 2
-                        </strong>
-
-                        <span>
-                            Material principal de Lógica
-                        </span>
-
+                    <div class="material-title">
+                        Slides da Trilha
                     </div>
 
+                    <div class="material-description">
+                        Material principal apresentado durante a Trilha 2 — Lógica.
+                    </div>
 
                     <a
                         href="aula1-logica/TRILHA%202%20-%20L%C3%93GICA-1.pdf"
                         target="_blank"
-                        class="button"
+                        class="material-button"
                     >
-                        Abrir material
+                        Abrir PDF
                     </a>
 
                 </div>
@@ -886,23 +863,18 @@
 
                 <div class="material">
 
-                    <div class="material-info">
-
-                        <strong>
-                            📘 Livro recomendado
-                        </strong>
-
-                        <span>
-                            Bases Matemáticas — Armando Caputi e Daniel Miranda
-                        </span>
-
+                    <div class="material-title">
+                        Livro — Bases Matemáticas
                     </div>
 
+                    <div class="material-description">
+                        Livro recomendado: Bases Matemáticas, de Armando Caputi e Daniel Miranda.
+                    </div>
 
                     <a
                         href="aula1-logica/bases.pdf"
                         target="_blank"
-                        class="button"
+                        class="material-button"
                     >
                         Abrir livro
                     </a>
@@ -915,23 +887,18 @@
 
                 <div class="material">
 
-                    <div class="material-info">
-
-                        <strong>
-                            📝 Atividade da Aula 1
-                        </strong>
-
-                        <span>
-                            Atividade para praticar os conteúdos da aula.
-                        </span>
-
+                    <div class="material-title">
+                        Atividade 1
                     </div>
 
+                    <div class="material-description">
+                        Baixe o arquivo da atividade e realize os exercícios propostos.
+                    </div>
 
                     <a
-                        href="aula1-logica/atv%201%20-%20t2.xlsx"
-                        class="button"
+                        href="aula1-logica/atv%201%20-%20T2.xlsx"
                         download
+                        class="material-button"
                     >
                         Baixar atividade
                     </a>
@@ -947,7 +914,7 @@
 
         <!-- ENTREGA DA ATIVIDADE -->
 
-        <section class="card submission">
+        <section class="activity-card">
 
             <h2>
                 Entrega da atividade
@@ -955,31 +922,17 @@
 
 
             <p>
-                Depois de realizar a atividade, envie o arquivo
-                preenchido para a equipe responsável.
+                Depois de realizar a atividade, envie o arquivo preenchido
+                para que a equipe responsável possa visualizar sua entrega.
             </p>
 
 
-            <div class="upload-area">
-
-                <input
-                    type="file"
-                    id="activityFile"
-                    accept=".xlsx,.xls"
-                >
-
-            </div>
-
-
-            <button
-                id="submitButton"
-                class="submit-button"
+            <a
+                href="atividade-aula1-logica.html"
+                class="activity-button"
             >
-                ✓ Enviar atividade
-            </button>
-
-
-            <div id="submissionMessage"></div>
+                Entregar atividade
+            </a>
 
         </section>
 
@@ -987,15 +940,16 @@
 
         <!-- CONCLUSÃO -->
 
-        <section class="card completion">
+        <section class="completion-card">
 
             <h2>
-                Finalizou a aula?
+                Terminou a aula?
             </h2>
 
 
             <p>
-                Marque a aula como concluída para registrar seu progresso.
+                Marque a aula como concluída para atualizar
+                seu progresso na plataforma.
             </p>
 
 
@@ -1007,7 +961,7 @@
             </button>
 
 
-            <div id="message"></div>
+            <div id="status"></div>
 
         </section>
 
@@ -1016,76 +970,77 @@
 
 
 
-    <!-- ========================================
-         JAVASCRIPT
-    ======================================== -->
+    <!-- FOOTER -->
+
+    <footer>
+
+        Plataforma de Estudos — GTHC
+
+    </footer>
+
+
+
+    <!-- SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="supabase.js"></script>
+
+
 
     <script>
-
-
-        /* ========================================
-           CONFIGURAÇÃO
-        ======================================== */
 
         const LESSON_ID = "aula1-logica";
 
 
+        const completeButton =
+            document.getElementById(
+                "completeButton"
+            );
 
-        /* ========================================
-           VERIFICAR LOGIN
-        ======================================== */
 
-        async function verificarUsuario() {
+        const status =
+            document.getElementById(
+                "status"
+            );
+
+
+
+        async function verificarSessao() {
 
             const {
-                data: { user },
-                error
-            } = await supabaseClient.auth.getUser();
+                data: {
+                    session
+                }
+            } = await supabaseClient
+                .auth
+                .getSession();
 
 
-            if (error || !user) {
+            if (!session) {
 
-                window.location.href = "login.html";
+                window.location.href =
+                    "login.html";
 
                 return null;
-            }
-
-
-            return user;
-        }
-
-
-
-        /* ========================================
-           REGISTRAR ACESSO
-        ======================================== */
-
-        async function registrarAcesso() {
-
-            try {
-
-                await supabaseClient.rpc(
-                    "registrar_acesso"
-                );
-
-            } catch (error) {
-
-                console.error(
-                    "Erro ao registrar acesso:",
-                    error
-                );
 
             }
+
+
+            return session;
 
         }
 
 
 
-        /* ========================================
-           VERIFICAR PROGRESSO
-        ======================================== */
+        async function verificarConclusao() {
 
-        async function verificarProgresso(user) {
+            const session =
+                await verificarSessao();
+
+
+            if (!session) return;
+
 
             const {
                 data,
@@ -1093,364 +1048,128 @@
             } = await supabaseClient
                 .from("progress")
                 .select("completed")
-                .eq("user_id", user.id)
-                .eq("lesson_id", LESSON_ID)
+                .eq(
+                    "user_id",
+                    session.user.id
+                )
+                .eq(
+                    "lesson_id",
+                    LESSON_ID
+                )
                 .maybeSingle();
 
 
             if (error) {
 
                 console.error(
-                    "Erro ao consultar progresso:",
+                    "Erro ao verificar progresso:",
                     error
                 );
 
                 return;
+
             }
 
 
             if (data && data.completed) {
 
-                const button =
-                    document.getElementById(
-                        "completeButton"
-                    );
-
-
-                button.textContent =
+                completeButton.textContent =
                     "✓ Aula concluída";
 
-
-                button.classList.add(
+                completeButton.classList.add(
                     "completed"
                 );
 
+                completeButton.disabled = true;
 
-                button.disabled = true;
+                status.textContent =
+                    "Esta aula já foi concluída.";
+
             }
 
         }
 
 
 
-        /* ========================================
-           CONCLUIR AULA
-        ======================================== */
+        completeButton.addEventListener(
+            "click",
+            async function () {
 
-        async function concluirAula(user) {
+                const session =
+                    await verificarSessao();
 
-            const button =
-                document.getElementById(
-                    "completeButton"
-                );
 
+                if (!session) return;
 
-            const message =
-                document.getElementById(
-                    "message"
-                );
 
+                completeButton.disabled = true;
 
-            button.disabled = true;
-
-            button.textContent =
-                "Salvando...";
-
-
-            const {
-                error
-            } = await supabaseClient
-                .from("progress")
-                .upsert(
-                    {
-                        user_id: user.id,
-
-                        lesson_id: LESSON_ID,
-
-                        completed: true,
-
-                        completed_at:
-                            new Date().toISOString(),
-
-                        updated_at:
-                            new Date().toISOString()
-                    },
-                    {
-                        onConflict:
-                            "user_id,lesson_id"
-                    }
-                );
-
-
-            if (error) {
-
-                console.error(
-                    "Erro ao salvar progresso:",
-                    error
-                );
-
-
-                message.textContent =
-                    "Não foi possível salvar o progresso.";
-
-
-                message.className =
-                    "error";
-
-
-                button.disabled = false;
-
-                button.textContent =
-                    "Marcar como concluída";
-
-                return;
-            }
-
-
-            button.textContent =
-                "✓ Aula concluída";
-
-
-            button.classList.add(
-                "completed"
-            );
-
-
-            message.textContent =
-                "Seu progresso foi salvo com sucesso!";
-
-
-            message.className =
-                "success";
-
-        }
-
-
-
-        /* ========================================
-           ENVIAR ATIVIDADE
-        ======================================== */
-
-        async function enviarAtividade(user) {
-
-            const fileInput =
-                document.getElementById(
-                    "activityFile"
-                );
-
-
-            const submitButton =
-                document.getElementById(
-                    "submitButton"
-                );
-
-
-            const submissionMessage =
-                document.getElementById(
-                    "submissionMessage"
-                );
-
-
-            const file =
-                fileInput.files[0];
-
-
-            if (!file) {
-
-                submissionMessage.textContent =
-                    "Selecione o arquivo da atividade antes de enviar.";
-
-                submissionMessage.className =
-                    "error";
-
-                return;
-            }
-
-
-            /* Limite de 10 MB */
-
-            if (file.size > 10 * 1024 * 1024) {
-
-                submissionMessage.textContent =
-                    "O arquivo deve ter no máximo 10 MB.";
-
-                submissionMessage.className =
-                    "error";
-
-                return;
-            }
-
-
-            submitButton.disabled = true;
-
-            submitButton.textContent =
-                "Enviando...";
-
-
-            submissionMessage.textContent =
-                "";
-
-
-            try {
-
-                /*
-                 * Criamos um caminho exclusivo
-                 * para cada envio.
-                 */
-
-                const timestamp =
-                    Date.now();
-
-
-                const filePath =
-                    `${user.id}/${LESSON_ID}/${timestamp}_${file.name}`;
-
-
-
-                /* ================================
-                   UPLOAD
-                ================================= */
 
                 const {
-                    error: uploadError
+                    error
                 } = await supabaseClient
-                    .storage
-                    .from("atividades")
-                    .upload(
-                        filePath,
-                        file
+                    .from("progress")
+                    .upsert(
+                        {
+                            user_id:
+                                session.user.id,
+
+                            lesson_id:
+                                LESSON_ID,
+
+                            completed:
+                                true,
+
+                            completed_at:
+                                new Date().toISOString(),
+
+                            updated_at:
+                                new Date().toISOString()
+                        },
+                        {
+                            onConflict:
+                                "user_id,lesson_id"
+                        }
                     );
 
 
-                if (uploadError) {
+                if (error) {
 
                     console.error(
-                        "Erro no upload:",
-                        uploadError
+                        "Erro ao salvar progresso:",
+                        error
                     );
 
-                    throw uploadError;
+                    status.textContent =
+                        "Não foi possível salvar o progresso.";
+
+                    status.style.color =
+                        "#FF6B6B";
+
+                    completeButton.disabled =
+                        false;
+
+                    return;
+
                 }
 
 
+                completeButton.textContent =
+                    "✓ Aula concluída";
 
-                /* ================================
-                   REGISTRAR ENTREGA
-                ================================= */
-
-                const {
-                    error: submissionError
-                } = await supabaseClient
-                    .from("submissions")
-                    .insert({
-                        user_id: user.id,
-
-                        lesson_id: LESSON_ID,
-
-                        file_name: file.name,
-
-                        file_path: filePath,
-
-                        submitted_at:
-                            new Date().toISOString()
-                    });
-
-
-                if (submissionError) {
-
-                    console.error(
-                        "Erro ao registrar entrega:",
-                        submissionError
-                    );
-
-                    throw submissionError;
-                }
-
-
-
-                /* ================================
-                   SUCESSO
-                ================================= */
-
-                submissionMessage.textContent =
-                    "✓ Atividade enviada com sucesso!";
-
-                submissionMessage.className =
-                    "success";
-
-
-                submitButton.textContent =
-                    "✓ Atividade enviada";
-
-
-                fileInput.value = "";
-
-
-            } catch (error) {
-
-                console.error(
-                    "Erro ao enviar atividade:",
-                    error
+                completeButton.classList.add(
+                    "completed"
                 );
 
+                status.textContent =
+                    "Seu progresso foi atualizado!";
 
-                submissionMessage.textContent =
-                    "Não foi possível enviar a atividade. Tente novamente.";
-
-                submissionMessage.className =
-                    "error";
-
-
-                submitButton.disabled = false;
-
-                submitButton.textContent =
-                    "✓ Enviar atividade";
             }
-
-        }
-
-
-
-        /* ========================================
-           INICIALIZAÇÃO
-        ======================================== */
-
-        async function iniciar() {
-
-            const user =
-                await verificarUsuario();
-
-
-            if (!user) return;
-
-
-            await registrarAcesso();
-
-
-            await verificarProgresso(user);
+        );
 
 
 
-            document
-                .getElementById("completeButton")
-                .addEventListener(
-                    "click",
-                    () => concluirAula(user)
-                );
-
-
-
-            document
-                .getElementById("submitButton")
-                .addEventListener(
-                    "click",
-                    () => enviarAtividade(user)
-                );
-
-        }
-
-
-        iniciar();
+        verificarConclusao();
 
     </script>
 
