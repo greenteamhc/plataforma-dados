@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
     <link rel="icon" type="image/x-icon" href="favicon-plataforma.ico">
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -11,11 +14,13 @@
     <script src="supabase.js"></script>
 
     <style>
-        /* =========================
+
+        /* =====================================================
            PALETA
-        ========================= */
+        ===================================================== */
 
         :root {
+
             --navy: #07111F;
             --navy-light: #0B1727;
             --navy-card: #0A1625;
@@ -36,11 +41,13 @@
             --border-light: #28415D;
 
             --white: #FFFFFF;
+
         }
 
-        /* =========================
+
+        /* =====================================================
            RESET
-        ========================= */
+        ===================================================== */
 
         * {
             box-sizing: border-box;
@@ -48,364 +55,670 @@
             padding: 0;
         }
 
+
         body {
+
             font-family: Arial, Helvetica, sans-serif;
+
             background: var(--background);
+
             color: var(--text);
+
             min-height: 100vh;
+
             overflow-x: hidden;
+
         }
+
 
         a {
             text-decoration: none;
             color: inherit;
         }
 
-        /* =========================
+
+        /* =====================================================
            QUADRADINHOS DECORATIVOS
-        ========================= */
+        ===================================================== */
 
         .decoracao {
+
             position: fixed;
+
             z-index: 0;
+
             display: grid;
+
             grid-template-columns: repeat(8, 14px);
+
             gap: 8px;
+
             pointer-events: none;
+
         }
+
 
         .decoracao span {
+
             width: 14px;
             height: 14px;
+
             background: var(--blue);
+
             opacity: 0.75;
+
         }
+
 
         .decoracao span:nth-child(3n) {
+
             background: var(--green);
+
         }
+
 
         .decoracao span:nth-child(4n) {
+
             opacity: 0.35;
+
         }
+
 
         .decoracao-top {
+
             top: 65px;
             left: 0;
+
         }
+
 
         .decoracao-bottom {
+
             right: 0;
             bottom: 20px;
+
             transform: rotate(180deg);
+
         }
 
-        /* =========================
+
+        /* =====================================================
            NAVBAR
-        ========================= */
+        ===================================================== */
 
         .navbar {
+
             height: 58px;
+
             background: var(--navy);
+
             border-bottom: 1px solid var(--border);
+
             display: flex;
+
             align-items: center;
+
             justify-content: space-between;
+
             padding: 0 7%;
+
             position: relative;
+
             z-index: 10;
+
         }
+
 
         .logo {
+
             font-size: 18px;
+
             font-weight: 700;
+
             color: var(--white);
+
         }
+
 
         .logo span {
+
             color: var(--blue);
+
         }
+
 
         .nav-link {
+
             font-size: 13px;
+
             color: #CBD5E1;
+
             transition: 0.2s;
+
         }
+
 
         .nav-link:hover {
+
             color: var(--blue);
+
         }
 
-        /* =========================
+
+        /* =====================================================
            CONTAINER
-        ========================= */
+        ===================================================== */
 
         .container {
-            width: min(1000px, 92%);
+
+            width: min(1100px, 92%);
+
             margin: 0 auto;
+
             padding: 42px 0 80px;
+
             position: relative;
+
             z-index: 2;
+
         }
 
-        /* =========================
+
+        /* =====================================================
            CABEÇALHO
-        ========================= */
+        ===================================================== */
 
         .page-header {
+
             margin-bottom: 28px;
+
         }
+
 
         .page-header h1 {
+
             font-size: 30px;
+
             margin-bottom: 8px;
+
             color: var(--white);
+
         }
+
 
         .page-header p {
+
             color: var(--text-secondary);
+
             font-size: 14px;
+
         }
 
-        /* =========================
-           CARDS DE ESTATÍSTICAS
-        ========================= */
+
+        /* =====================================================
+           ESTATÍSTICAS
+        ===================================================== */
 
         .stats {
+
             display: grid;
+
             grid-template-columns: repeat(3, 1fr);
+
             gap: 16px;
+
             margin-bottom: 28px;
+
         }
+
 
         .stat-card {
+
             background: var(--navy-card);
+
             border: 1px solid var(--border);
+
             border-radius: 12px;
+
             padding: 22px;
+
             transition: 0.2s;
+
         }
+
 
         .stat-card:hover {
+
             border-color: var(--blue);
+
             transform: translateY(-2px);
+
         }
+
 
         .stat-label {
+
             color: var(--text-secondary);
+
             font-size: 13px;
+
             margin-bottom: 10px;
+
         }
+
 
         .stat-number {
+
             font-size: 30px;
+
             font-weight: 700;
+
             color: var(--blue);
+
         }
 
-        /* =========================
-           TABELA
-        ========================= */
+
+        /* =====================================================
+           CARDS / TABELAS
+        ===================================================== */
 
         .table-card {
+
             background: var(--navy-card);
+
             border: 1px solid var(--border);
+
             border-radius: 12px;
+
             padding: 22px;
+
             overflow: hidden;
+
+            margin-bottom: 28px;
+
         }
+
 
         .table-card h2 {
+
             font-size: 20px;
+
             margin-bottom: 20px;
+
             color: var(--white);
+
         }
+
+
+        .section-description {
+
+            color: var(--text-secondary);
+
+            font-size: 13px;
+
+            margin-top: -10px;
+
+            margin-bottom: 20px;
+
+        }
+
 
         .table-wrapper {
+
             width: 100%;
+
             overflow-x: auto;
+
         }
+
 
         table {
+
             width: 100%;
+
             border-collapse: collapse;
+
             min-width: 850px;
+
         }
+
 
         thead {
+
             background: #0D1D30;
+
         }
+
 
         th {
+
             text-align: left;
+
             padding: 13px 10px;
+
             font-size: 11px;
+
             color: #94A3B8;
+
             font-weight: 600;
+
             border-bottom: 1px solid var(--border);
+
         }
+
 
         td {
+
             padding: 14px 10px;
+
             font-size: 12px;
+
             color: #CBD5E1;
+
             border-bottom: 1px solid #172A40;
+
         }
+
 
         tbody tr {
+
             transition: 0.2s;
+
         }
+
 
         tbody tr:hover {
+
             background: #0D1D30;
+
         }
+
 
         tbody tr:last-child td {
+
             border-bottom: none;
+
         }
 
-        /* =========================
+
+        /* =====================================================
            BADGES
-        ========================= */
+        ===================================================== */
 
         .badge {
+
             display: inline-block;
+
             padding: 5px 9px;
+
             border-radius: 20px;
+
             font-size: 10px;
+
             font-weight: 600;
+
             white-space: nowrap;
+
         }
+
 
         .badge-admin {
+
             background: rgba(0, 123, 255, 0.15);
+
             border: 1px solid rgba(0, 123, 255, 0.35);
+
             color: #4DA3FF;
+
         }
+
 
         .badge-principal {
+
             background: rgba(0, 168, 107, 0.15);
+
             border: 1px solid rgba(0, 168, 107, 0.35);
+
             color: #20C98A;
+
         }
+
 
         .badge-aluno {
+
             background: #17263A;
+
             border: 1px solid #2A405A;
+
             color: #CBD5E1;
+
         }
 
-        /* =========================
-           PROGRESSO
-        ========================= */
 
         .progress-text {
+
             color: var(--blue);
+
             font-weight: 600;
+
             white-space: nowrap;
+
         }
 
-        /* =========================
-           MENSAGEM DE ERRO
-        ========================= */
+
+        /* =====================================================
+           BOTÃO VER ARQUIVO
+        ===================================================== */
+
+        .arquivo-button {
+
+            display: inline-block;
+
+            background: var(--blue);
+
+            color: white;
+
+            border: none;
+
+            border-radius: 7px;
+
+            padding: 8px 12px;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+            white-space: nowrap;
+
+        }
+
+
+        .arquivo-button:hover {
+
+            background: var(--blue-hover);
+
+            transform: translateY(-1px);
+
+        }
+
+
+        .arquivo-indisponivel {
+
+            color: #64748B;
+
+            font-size: 11px;
+
+        }
+
+
+        /* =====================================================
+           MENSAGENS
+        ===================================================== */
 
         .message {
+
             padding: 18px;
+
             border-radius: 10px;
+
             border: 1px solid #7F1D1D;
+
             background: rgba(127, 29, 29, 0.15);
+
             color: #FCA5A5;
+
             margin-top: 20px;
+
             display: none;
+
         }
 
-        /* =========================
+
+        .empty-message {
+
+            text-align: center;
+
+            padding: 25px;
+
+            color: var(--text-secondary);
+
+            font-size: 13px;
+
+        }
+
+
+        /* =====================================================
            FOOTER
-        ========================= */
+        ===================================================== */
 
         footer {
+
             background: var(--navy);
+
             border-top: 1px solid var(--border);
+
             text-align: center;
+
             padding: 22px;
+
             color: #64748B;
+
             font-size: 11px;
+
             position: relative;
+
             z-index: 2;
+
         }
 
-        /* =========================
+
+        /* =====================================================
            RESPONSIVO
-        ========================= */
+        ===================================================== */
 
         @media (max-width: 800px) {
 
             .navbar {
+
                 padding: 0 5%;
+
             }
+
 
             .container {
+
                 width: 90%;
+
                 padding-top: 30px;
+
             }
+
 
             .stats {
+
                 grid-template-columns: 1fr;
+
             }
+
 
             .page-header h1 {
+
                 font-size: 26px;
+
             }
 
+
             .decoracao {
+
                 transform: scale(0.7);
+
             }
+
         }
+
 
         @media (max-width: 500px) {
 
             .navbar {
+
                 height: 54px;
+
             }
+
 
             .logo {
+
                 font-size: 16px;
+
             }
+
 
             .nav-link {
+
                 font-size: 11px;
+
             }
+
 
             .container {
+
                 width: 92%;
+
             }
+
 
             .table-card {
+
                 padding: 15px;
+
             }
 
+
             .stat-card {
+
                 padding: 18px;
+
             }
+
         }
+
     </style>
+
 </head>
+
 
 <body>
 
-    <!-- =========================
+
+    <!-- =====================================================
          QUADRADINHOS
-    ========================== -->
+    ====================================================== -->
 
     <div class="decoracao decoracao-top">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
 
         <span></span>
         <span></span>
@@ -424,17 +737,20 @@
         <span></span>
         <span></span>
         <span></span>
+
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+
     </div>
+
 
     <div class="decoracao decoracao-bottom">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
 
         <span></span>
         <span></span>
@@ -453,12 +769,22 @@
         <span></span>
         <span></span>
         <span></span>
+
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+
     </div>
 
 
-    <!-- =========================
+    <!-- =====================================================
          NAVBAR
-    ========================== -->
+    ====================================================== -->
 
     <nav class="navbar">
 
@@ -473,313 +799,702 @@
     </nav>
 
 
-    <!-- =========================
+    <!-- =====================================================
          CONTEÚDO
-    ========================== -->
+    ====================================================== -->
 
     <main class="container">
 
+
         <header class="page-header">
-            <h1>Painel Administrativo</h1>
-            <p>Acompanhe os usuários e o progresso da plataforma.</p>
+
+            <h1>
+                Painel Administrativo
+            </h1>
+
+            <p>
+                Acompanhe os usuários, o progresso e as atividades entregues.
+            </p>
+
         </header>
 
 
-        <!-- ESTATÍSTICAS -->
+        <!-- =================================================
+             ESTATÍSTICAS
+        ================================================== -->
 
         <section class="stats">
 
+
             <div class="stat-card">
+
                 <div class="stat-label">
                     Total de usuários
                 </div>
 
-                <div class="stat-number" id="totalUsuarios">
+                <div
+                    class="stat-number"
+                    id="totalUsuarios">
                     0
                 </div>
+
             </div>
 
 
             <div class="stat-card">
+
                 <div class="stat-label">
                     Alunos
                 </div>
 
-                <div class="stat-number" id="totalAlunos">
+                <div
+                    class="stat-number"
+                    id="totalAlunos">
                     0
                 </div>
+
             </div>
 
 
             <div class="stat-card">
+
                 <div class="stat-label">
                     Administradores
                 </div>
 
-                <div class="stat-number" id="totalAdmins">
+                <div
+                    class="stat-number"
+                    id="totalAdmins">
                     0
                 </div>
+
             </div>
+
 
         </section>
 
 
-        <!-- TABELA -->
+        <!-- =================================================
+             USUÁRIOS
+        ================================================== -->
 
         <section class="table-card">
 
-            <h2>Usuários cadastrados</h2>
+            <h2>
+                Usuários cadastrados
+            </h2>
+
 
             <div class="table-wrapper">
 
                 <table>
 
                     <thead>
+
                         <tr>
-                            <th>Nome</th>
-                            <th>E-mail</th>
-                            <th>WhatsApp</th>
-                            <th>Tipo</th>
-                            <th>Cadastro</th>
-                            <th>Último acesso</th>
-                            <th>Progresso</th>
+
+                            <th>
+                                Nome
+                            </th>
+
+                            <th>
+                                E-mail
+                            </th>
+
+                            <th>
+                                WhatsApp
+                            </th>
+
+                            <th>
+                                Tipo
+                            </th>
+
+                            <th>
+                                Cadastro
+                            </th>
+
+                            <th>
+                                Último acesso
+                            </th>
+
+                            <th>
+                                Progresso
+                            </th>
+
                         </tr>
+
                     </thead>
 
+
                     <tbody id="usuariosTabela">
+
                     </tbody>
 
                 </table>
 
             </div>
 
-            <div id="mensagemErro" class="message"></div>
+
+            <div
+                id="mensagemErro"
+                class="message">
+            </div>
 
         </section>
+
+
+        <!-- =================================================
+             ATIVIDADES ENTREGUES
+        ================================================== -->
+
+        <section class="table-card">
+
+            <h2>
+                Atividades entregues
+            </h2>
+
+
+            <p class="section-description">
+                Arquivos enviados pelos alunos através da plataforma.
+            </p>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Aluno
+                            </th>
+
+                            <th>
+                                E-mail
+                            </th>
+
+                            <th>
+                                Atividade
+                            </th>
+
+                            <th>
+                                Arquivo
+                            </th>
+
+                            <th>
+                                Data da entrega
+                            </th>
+
+                            <th>
+                                Arquivo
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="entregasTabela">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div
+                id="semEntregas"
+                class="empty-message"
+                style="display: none;">
+
+                Nenhuma atividade foi entregue ainda.
+
+            </div>
+
+
+            <div
+                id="erroEntregas"
+                class="message">
+            </div>
+
+        </section>
+
 
     </main>
 
 
-    <!-- =========================
+    <!-- =====================================================
          FOOTER
-    ========================== -->
+    ====================================================== -->
 
     <footer>
+
         Plataforma de Estudos — GTHC
+
     </footer>
 
 
-    <!-- =========================
+    <!-- =====================================================
          JAVASCRIPT
-    ========================== -->
+    ====================================================== -->
 
     <script>
 
+
+        /* =====================================================
+           ESCAPAR HTML
+        ===================================================== */
+
+        function escaparHTML(valor) {
+
+            if (valor === null || valor === undefined) {
+
+                return "—";
+
+            }
+
+            return String(valor)
+
+                .replace(/&/g, "&amp;")
+
+                .replace(/</g, "&lt;")
+
+                .replace(/>/g, "&gt;")
+
+                .replace(/"/g, "&quot;")
+
+                .replace(/'/g, "&#039;");
+
+        }
+
+
+        /* =====================================================
+           NOME DA ATIVIDADE
+        ===================================================== */
+
+        function nomeAtividade(lessonId) {
+
+            const nomes = {
+
+                "aula1-excel":
+                    "Aula 1 — Excel",
+
+                "aula2-excel":
+                    "Aula 2 — Excel",
+
+                "aula3-excel":
+                    "Aula 3 — Excel",
+
+                "atividade-excel":
+                    "Atividade Final — Excel",
+
+                "projeto-excel":
+                    "Projeto — Excel",
+
+                "aula1-logica":
+                    "Aula 1 — Lógica",
+
+                "aula2-logica":
+                    "Aula 2 — Lógica",
+
+                "aula3-logica":
+                    "Aula 3 — Lógica"
+
+            };
+
+
+            return nomes[lessonId] || lessonId || "Atividade";
+
+        }
+
+
+        /* =====================================================
+           FORMATAR DATA
+        ===================================================== */
+
+        function formatarData(data) {
+
+            if (!data) {
+
+                return "—";
+
+            }
+
+
+            return new Date(data).toLocaleString(
+
+                "pt-BR",
+
+                {
+
+                    timeZone: "America/Sao_Paulo",
+
+                    day: "2-digit",
+
+                    month: "2-digit",
+
+                    year: "numeric",
+
+                    hour: "2-digit",
+
+                    minute: "2-digit"
+
+                }
+
+            );
+
+        }
+
+
+        /* =====================================================
+           CARREGAR PAINEL
+        ===================================================== */
+
         async function carregarPainel() {
+
 
             try {
 
-                /* =========================
+
+                /* =============================================
                    VERIFICAR USUÁRIO LOGADO
-                ========================== */
+                ============================================== */
 
                 const {
+
                     data: { user },
+
                     error: authError
+
                 } = await supabaseClient.auth.getUser();
 
+
                 if (authError || !user) {
+
                     window.location.href = "login.html";
+
                     return;
+
                 }
 
 
-                /* =========================
-                   VERIFICAR SE É ADMIN
-                ========================== */
+                /* =============================================
+                   VERIFICAR ADMIN
+                ============================================== */
 
                 const {
+
                     data: perfil,
+
                     error: perfilError
+
                 } = await supabaseClient
+
                     .from("profiles")
+
                     .select("tipo_conta")
+
                     .eq("id", user.id)
+
                     .single();
 
+
                 if (
+
                     perfilError ||
+
                     !perfil ||
-                    !["admin", "admin_principal"].includes(perfil.tipo_conta)
+
+                    ![
+
+                        "admin",
+
+                        "admin_principal"
+
+                    ].includes(perfil.tipo_conta)
+
                 ) {
-                    alert("Você não possui permissão para acessar o painel administrativo.");
-                    window.location.href = "area-aluno.html";
+
+                    alert(
+                        "Você não possui permissão para acessar o painel administrativo."
+                    );
+
+                    window.location.href =
+                        "area-aluno.html";
+
                     return;
+
                 }
 
 
-                /* =========================
+                /* =============================================
                    BUSCAR USUÁRIOS
-                ========================== */
+                ============================================== */
 
                 const {
+
                     data: usuarios,
+
                     error: usuariosError
+
                 } = await supabaseClient
+
                     .from("profiles")
+
                     .select("*")
-                    .order("data_cadastro", {
-                        ascending: true
-                    });
+
+                    .order(
+
+                        "data_cadastro",
+
+                        {
+
+                            ascending: true
+
+                        }
+
+                    );
+
 
                 if (usuariosError) {
+
                     throw usuariosError;
+
                 }
 
 
-                /* =========================
+                /* =============================================
                    BUSCAR PROGRESSO
-                ========================== */
+                ============================================== */
 
                 const {
+
                     data: progresso,
+
                     error: progressoError
+
                 } = await supabaseClient
+
                     .from("progress")
+
                     .select("*");
 
+
                 if (progressoError) {
+
                     throw progressoError;
+
                 }
 
 
-                /* =========================
+                /* =============================================
                    ESTATÍSTICAS
-                ========================== */
+                ============================================== */
 
-                const totalUsuarios = usuarios.length;
-
-                const totalAlunos = usuarios.filter(
-                    usuario => usuario.tipo_conta === "aluno"
-                ).length;
-
-                const totalAdmins = usuarios.filter(
-                    usuario =>
-                        usuario.tipo_conta === "admin" ||
-                        usuario.tipo_conta === "admin_principal"
-                ).length;
+                const totalUsuarios =
+                    usuarios.length;
 
 
-                document.getElementById("totalUsuarios").textContent =
+                const totalAlunos =
+                    usuarios.filter(
+
+                        usuario =>
+                            usuario.tipo_conta === "aluno"
+
+                    ).length;
+
+
+                const totalAdmins =
+                    usuarios.filter(
+
+                        usuario =>
+
+                            usuario.tipo_conta === "admin" ||
+
+                            usuario.tipo_conta === "admin_principal"
+
+                    ).length;
+
+
+                document.getElementById(
+                    "totalUsuarios"
+                ).textContent =
                     totalUsuarios;
 
-                document.getElementById("totalAlunos").textContent =
+
+                document.getElementById(
+                    "totalAlunos"
+                ).textContent =
                     totalAlunos;
 
-                document.getElementById("totalAdmins").textContent =
+
+                document.getElementById(
+                    "totalAdmins"
+                ).textContent =
                     totalAdmins;
 
 
-                /* =========================
-                   TABELA
-                ========================== */
+                /* =============================================
+                   TABELA DE USUÁRIOS
+                ============================================== */
 
-                const tabela =
-                    document.getElementById("usuariosTabela");
+                const tabelaUsuarios =
+                    document.getElementById(
+                        "usuariosTabela"
+                    );
 
-                tabela.innerHTML = "";
+
+                tabelaUsuarios.innerHTML = "";
 
 
                 usuarios.forEach(usuario => {
 
+
                     const progressoUsuario =
                         progresso.filter(
-                            item => item.user_id === usuario.id
+
+                            item =>
+                                item.user_id === usuario.id
+
                         );
+
 
                     const aulasConcluidas =
                         progressoUsuario.filter(
-                            item => item.completed === true
+
+                            item =>
+                                item.completed === true
+
                         ).length;
+
 
                     const totalAulas = 4;
 
+
                     const percentual =
-                        Math.round(
-                            (aulasConcluidas / totalAulas) * 100
+                        Math.min(
+
+                            100,
+
+                            Math.round(
+
+                                (aulasConcluidas /
+                                    totalAulas) *
+                                100
+
+                            )
+
                         );
 
 
-                    /* =========================
-                       TIPO DE CONTA
-                    ========================== */
+                    let tipoTexto =
+                        "Aluno";
 
-                    let tipoTexto = "Aluno";
-                    let classeTipo = "badge-aluno";
 
-                    if (usuario.tipo_conta === "admin") {
-                        tipoTexto = "Administrador";
-                        classeTipo = "badge-admin";
+                    let classeTipo =
+                        "badge-aluno";
+
+
+                    if (
+                        usuario.tipo_conta === "admin"
+                    ) {
+
+                        tipoTexto =
+                            "Administrador";
+
+                        classeTipo =
+                            "badge-admin";
+
                     }
 
-                    if (usuario.tipo_conta === "admin_principal") {
-                        tipoTexto = "Admin principal";
-                        classeTipo = "badge-principal";
+
+                    if (
+                        usuario.tipo_conta ===
+                        "admin_principal"
+                    ) {
+
+                        tipoTexto =
+                            "Admin principal";
+
+                        classeTipo =
+                            "badge-principal";
+
                     }
 
-
-                    /* =========================
-                       DATA DE CADASTRO
-                    ========================== */
 
                     const dataCadastro =
+
                         usuario.data_cadastro
+
                             ? new Date(
                                 usuario.data_cadastro
-                            ).toLocaleDateString("pt-BR", {
-                                timeZone: "America/Sao_Paulo"
-                            })
+                            ).toLocaleDateString(
+
+                                "pt-BR",
+
+                                {
+
+                                    timeZone:
+                                        "America/Sao_Paulo"
+
+                                }
+
+                            )
+
                             : "—";
 
 
-                    /* =========================
-                       ÚLTIMO ACESSO
-                    ========================== */
-
                     const ultimoAcesso =
+
                         usuario.ultimo_acesso
+
                             ? new Date(
                                 usuario.ultimo_acesso
-                            ).toLocaleString("pt-BR", {
-                                timeZone: "America/Sao_Paulo",
-                                day: "2-digit",
-                                month: "2-digit",
-                                year: "numeric",
-                                hour: "2-digit",
-                                minute: "2-digit"
-                            })
+                            ).toLocaleString(
+
+                                "pt-BR",
+
+                                {
+
+                                    timeZone:
+                                        "America/Sao_Paulo",
+
+                                    day: "2-digit",
+
+                                    month: "2-digit",
+
+                                    year: "numeric",
+
+                                    hour: "2-digit",
+
+                                    minute: "2-digit"
+
+                                }
+
+                            )
+
                             : "Nunca";
 
-
-                    /* =========================
-                       LINHA
-                    ========================== */
 
                     const linha =
                         document.createElement("tr");
 
+
                     linha.innerHTML = `
 
                         <td>
-                            ${usuario.nome || "—"}
+                            ${escaparHTML(usuario.nome)}
                         </td>
 
                         <td>
-                            ${usuario.email || "—"}
+                            ${escaparHTML(usuario.email)}
                         </td>
 
                         <td>
-                            ${usuario.whatsapp || "—"}
+                            ${escaparHTML(usuario.whatsapp)}
                         </td>
 
                         <td>
@@ -805,22 +1520,37 @@
 
                     `;
 
-                    tabela.appendChild(linha);
+
+                    tabelaUsuarios.appendChild(linha);
 
                 });
 
 
+                /* =============================================
+                   BUSCAR ENTREGAS
+                ============================================== */
+
+                await carregarEntregas(usuarios);
+
+
             } catch (error) {
+
 
                 console.error(
                     "Erro ao carregar painel:",
                     error
                 );
 
-                const mensagem =
-                    document.getElementById("mensagemErro");
 
-                mensagem.style.display = "block";
+                const mensagem =
+                    document.getElementById(
+                        "mensagemErro"
+                    );
+
+
+                mensagem.style.display =
+                    "block";
+
 
                 mensagem.textContent =
                     "Não foi possível carregar os dados do painel.";
@@ -830,13 +1560,273 @@
         }
 
 
-        /* =========================
+        /* =====================================================
+           CARREGAR ENTREGAS
+        ===================================================== */
+
+        async function carregarEntregas(usuarios) {
+
+
+            const tabela =
+                document.getElementById(
+                    "entregasTabela"
+                );
+
+
+            const semEntregas =
+                document.getElementById(
+                    "semEntregas"
+                );
+
+
+            const erro =
+                document.getElementById(
+                    "erroEntregas"
+                );
+
+
+            tabela.innerHTML = "";
+
+            semEntregas.style.display =
+                "none";
+
+            erro.style.display =
+                "none";
+
+
+            try {
+
+
+                /* =============================================
+                   BUSCAR SUBMISSIONS
+                ============================================== */
+
+                const {
+
+                    data: entregas,
+
+                    error
+
+                } = await supabaseClient
+
+                    .from("submissions")
+
+                    .select(
+                        "id, user_id, lesson_id, file_name, file_path, submitted_at"
+                    )
+
+                    .order(
+
+                        "submitted_at",
+
+                        {
+
+                            ascending: false
+
+                        }
+
+                    );
+
+
+                if (error) {
+
+                    throw error;
+
+                }
+
+
+                if (
+                    !entregas ||
+                    entregas.length === 0
+                ) {
+
+                    semEntregas.style.display =
+                        "block";
+
+                    return;
+
+                }
+
+
+                /* =============================================
+                   CRIAR LINHAS
+                ============================================== */
+
+                for (
+                    const entrega
+                    of entregas
+                ) {
+
+
+                    const usuario =
+                        usuarios.find(
+
+                            item =>
+                                item.id ===
+                                entrega.user_id
+
+                        );
+
+
+                    const nome =
+                        usuario
+                            ? usuario.nome
+                            : "Aluno";
+
+
+                    const email =
+                        usuario
+                            ? usuario.email
+                            : "—";
+
+
+                    const linha =
+                        document.createElement("tr");
+
+
+                    linha.innerHTML = `
+
+                        <td>
+                            ${escaparHTML(nome)}
+                        </td>
+
+                        <td>
+                            ${escaparHTML(email)}
+                        </td>
+
+                        <td>
+                            ${escaparHTML(
+                                nomeAtividade(
+                                    entrega.lesson_id
+                                )
+                            )}
+                        </td>
+
+                        <td>
+                            ${escaparHTML(
+                                entrega.file_name
+                            )}
+                        </td>
+
+                        <td>
+                            ${formatarData(
+                                entrega.submitted_at
+                            )}
+                        </td>
+
+                        <td>
+                            <span class="arquivo-indisponivel">
+                                Gerando...
+                            </span>
+                        </td>
+
+                    `;
+
+
+                    tabela.appendChild(linha);
+
+
+                    /* =========================================
+                       GERAR LINK TEMPORÁRIO
+                    ========================================== */
+
+                    const celulaBotao =
+                        linha.children[5];
+
+
+                    const {
+                        data: signedData,
+
+                        error: signedError
+
+                    } = await supabaseClient
+
+                        .storage
+
+                        .from("atividades")
+
+                        .createSignedUrl(
+
+                            entrega.file_path,
+
+                            3600
+
+                        );
+
+
+                    if (
+                        !signedError &&
+                        signedData &&
+                        signedData.signedUrl
+                    ) {
+
+
+                        celulaBotao.innerHTML = `
+
+                            <a
+                                href="${signedData.signedUrl}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="arquivo-button"
+                            >
+                                Ver arquivo
+                            </a>
+
+                        `;
+
+
+                    } else {
+
+
+                        console.error(
+                            "Erro ao gerar link do arquivo:",
+                            signedError
+                        );
+
+
+                        celulaBotao.innerHTML = `
+
+                            <span class="arquivo-indisponivel">
+                                Arquivo indisponível
+                            </span>
+
+                        `;
+
+                    }
+
+                }
+
+
+            } catch (error) {
+
+
+                console.error(
+                    "Erro ao carregar atividades:",
+                    error
+                );
+
+
+                erro.style.display =
+                    "block";
+
+
+                erro.textContent =
+                    "Não foi possível carregar as atividades entregues.";
+
+            }
+
+        }
+
+
+        /* =====================================================
            INICIAR
-        ========================== */
+        ===================================================== */
 
         carregarPainel();
 
     </script>
 
+
 </body>
+
 </html>

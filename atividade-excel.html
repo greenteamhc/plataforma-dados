@@ -236,6 +236,10 @@
             color: #64748B;
         }
 
+        /* =========================
+           BOTÕES
+        ========================= */
+
         .botao {
             display: inline-block;
             background: #007BFF;
@@ -262,6 +266,12 @@
             background: #008F5B;
         }
 
+        .botao:disabled {
+            background: #475569;
+            cursor: not-allowed;
+            opacity: .7;
+        }
+
         /* =========================
            ENTREGA
         ========================= */
@@ -275,13 +285,86 @@
             margin: 0 auto 18px;
         }
 
+        .upload-area {
+            background: #06111E;
+            border: 1px dashed #31506D;
+            border-radius: 10px;
+            padding: 22px;
+            margin-top: 18px;
+            margin-bottom: 18px;
+        }
+
+        .upload-area p {
+            margin: 0 0 14px;
+            color: #94A3B8;
+            font-size: 12px;
+        }
+
+        .input-arquivo {
+            display: none;
+        }
+
+        .botao-arquivo {
+            display: inline-block;
+            background: #007BFF;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .botao-arquivo:hover {
+            background: #0069D9;
+        }
+
+        #nomeArquivo {
+            margin-top: 12px;
+            color: #CBD5E1;
+            font-size: 12px;
+        }
+
         #mensagem {
             margin-top: 15px;
             font-size: 12px;
+            line-height: 1.5;
         }
 
         .sucesso {
             color: #00A86B;
+        }
+
+        .erro {
+            color: #EF4444;
+        }
+
+        .aviso {
+            color: #F59E0B;
+        }
+
+        /* =========================
+           ÚLTIMA ENTREGA
+        ========================= */
+
+        .ultima-entrega {
+            margin-top: 20px;
+            padding: 14px;
+            background: rgba(0, 168, 107, .08);
+            border: 1px solid rgba(0, 168, 107, .35);
+            border-radius: 8px;
+            display: none;
+        }
+
+        .ultima-entrega strong {
+            color: #00A86B;
+            font-size: 12px;
+        }
+
+        .ultima-entrega p {
+            margin: 7px 0 0;
+            color: #CBD5E1;
+            font-size: 11px;
         }
 
         /* =========================
@@ -317,6 +400,10 @@
                 text-align: center;
             }
 
+            .botao-arquivo {
+                width: 100%;
+            }
+
         }
 
     </style>
@@ -337,9 +424,11 @@
         <span></span>
         <span></span>
         <span></span>
+        <span></span>
     </div>
 
     <div class="quadrados direita">
+        <span></span>
         <span></span>
         <span></span>
         <span></span>
@@ -473,11 +562,6 @@
 
                 </div>
 
-                <!--
-                    TROQUE O NOME DO ARQUIVO ABAIXO
-                    caso o seu arquivo tenha outro nome.
-                -->
-
                 <a
                     class="botao"
                     href="aula3-excel-materiais/Exercicios_Excel_Aula_3_GTHC.xlsx"
@@ -500,18 +584,63 @@
             </h2>
 
             <p>
-                Depois de finalizar a atividade, envie o arquivo
-                preenchido para a equipe responsável.
+                Depois de finalizar a atividade, selecione o arquivo
+                preenchido e envie para a equipe responsável.
             </p>
 
+
+            <div class="upload-area">
+
+                <p>
+                    Envie somente o arquivo da atividade preenchido.
+                </p>
+
+                <label
+                    for="arquivo"
+                    class="botao-arquivo"
+                >
+                    📎 Selecionar arquivo
+                </label>
+
+                <input
+                    type="file"
+                    id="arquivo"
+                    class="input-arquivo"
+                    accept=".xlsx,.xls"
+                >
+
+                <div id="nomeArquivo">
+                    Nenhum arquivo selecionado.
+                </div>
+
+            </div>
+
+
             <button
+                id="botaoEnviar"
                 class="botao botao-verde"
-                onclick="mostrarMensagem()"
+                onclick="enviarAtividade()"
+                disabled
             >
                 ✓ Enviar atividade
             </button>
 
+
             <div id="mensagem"></div>
+
+
+            <div
+                id="ultimaEntrega"
+                class="ultima-entrega"
+            >
+
+                <strong>
+                    Última entrega
+                </strong>
+
+                <p id="arquivoEnviado"></p>
+
+            </div>
 
         </section>
 
@@ -526,17 +655,377 @@
 
     <script>
 
-        function mostrarMensagem() {
+        /*
+        ==========================================
+        CONFIGURAÇÃO DA ATIVIDADE
+        ==========================================
+        */
+
+        const LESSON_ID = "projeto-excel";
+
+        let usuarioAtual = null;
+        let arquivoSelecionado = null;
+
+
+        /*
+        ==========================================
+        VERIFICAR LOGIN
+        ==========================================
+        */
+
+        async function verificarUsuario() {
+
+            const {
+                data,
+                error
+            } = await supabaseClient.auth.getUser();
+
+            if (error || !data.user) {
+
+                window.location.href = "login.html";
+                return;
+
+            }
+
+            usuarioAtual = data.user;
+
+            carregarUltimaEntrega();
+
+        }
+
+
+        /*
+        ==========================================
+        SELECIONAR ARQUIVO
+        ==========================================
+        */
+
+        document
+            .getElementById("arquivo")
+            .addEventListener("change", function (event) {
+
+                const arquivo = event.target.files[0];
+
+                if (!arquivo) {
+
+                    arquivoSelecionado = null;
+
+                    document.getElementById("nomeArquivo").textContent =
+                        "Nenhum arquivo selecionado.";
+
+                    document.getElementById("botaoEnviar").disabled = true;
+
+                    return;
+
+                }
+
+
+                const extensao =
+                    arquivo.name
+                        .split(".")
+                        .pop()
+                        .toLowerCase();
+
+
+                if (extensao !== "xlsx" && extensao !== "xls") {
+
+                    arquivoSelecionado = null;
+
+                    document.getElementById("nomeArquivo").textContent =
+                        "Selecione um arquivo Excel (.xlsx ou .xls).";
+
+                    document.getElementById("nomeArquivo").style.color =
+                        "#EF4444";
+
+                    document.getElementById("botaoEnviar").disabled = true;
+
+                    return;
+
+                }
+
+
+                arquivoSelecionado = arquivo;
+
+
+                document.getElementById("nomeArquivo").textContent =
+                    "Arquivo selecionado: " + arquivo.name;
+
+                document.getElementById("nomeArquivo").style.color =
+                    "#CBD5E1";
+
+
+                document.getElementById("botaoEnviar").disabled =
+                    false;
+
+            });
+
+
+        /*
+        ==========================================
+        ENVIAR ATIVIDADE
+        ==========================================
+        */
+
+        async function enviarAtividade() {
 
             const mensagem =
                 document.getElementById("mensagem");
 
-            mensagem.textContent =
-                "A entrega da atividade será disponibilizada em breve.";
+            const botao =
+                document.getElementById("botaoEnviar");
 
-            mensagem.className =
-                "sucesso";
+
+            if (!usuarioAtual) {
+
+                mensagem.textContent =
+                    "Você precisa estar logado para enviar a atividade.";
+
+                mensagem.className = "erro";
+
+                return;
+
+            }
+
+
+            if (!arquivoSelecionado) {
+
+                mensagem.textContent =
+                    "Selecione um arquivo antes de enviar.";
+
+                mensagem.className = "aviso";
+
+                return;
+
+            }
+
+
+            botao.disabled = true;
+
+            botao.textContent =
+                "Enviando...";
+
+            mensagem.textContent = "";
+
+
+            try {
+
+                /*
+                ==========================================
+                LIMPAR NOME DO ARQUIVO
+                ==========================================
+                */
+
+                const nomeSeguro =
+                    arquivoSelecionado.name
+                        .replace(/[^a-zA-Z0-9._-]/g, "_");
+
+
+                /*
+                ==========================================
+                CAMINHO DO ARQUIVO NO STORAGE
+                ==========================================
+                */
+
+                const caminho =
+                    `${usuarioAtual.id}/${LESSON_ID}/${Date.now()}_${nomeSeguro}`;
+
+
+                /*
+                ==========================================
+                UPLOAD
+                ==========================================
+                */
+
+                const {
+                    error: uploadError
+                } = await supabaseClient
+                    .storage
+                    .from("atividades")
+                    .upload(
+                        caminho,
+                        arquivoSelecionado
+                    );
+
+
+                if (uploadError) {
+
+                    throw uploadError;
+
+                }
+
+
+                /*
+                ==========================================
+                REGISTRAR ENTREGA NO BANCO
+                ==========================================
+                */
+
+                const {
+                    error: insertError
+                } = await supabaseClient
+                    .from("submissions")
+                    .insert({
+
+                        user_id: usuarioAtual.id,
+
+                        lesson_id: LESSON_ID,
+
+                        file_name: arquivoSelecionado.name,
+
+                        file_path: caminho
+
+                    });
+
+
+                if (insertError) {
+
+                    throw insertError;
+
+                }
+
+
+                /*
+                ==========================================
+                SUCESSO
+                ==========================================
+                */
+
+                mensagem.textContent =
+                    "✓ Atividade enviada com sucesso!";
+
+                mensagem.className =
+                    "sucesso";
+
+
+                document.getElementById("arquivoEnviado")
+                    .textContent =
+                    arquivoSelecionado.name;
+
+
+                document.getElementById("ultimaEntrega")
+                    .style.display =
+                    "block";
+
+
+                document.getElementById("arquivo")
+                    .value = "";
+
+
+                document.getElementById("nomeArquivo")
+                    .textContent =
+                    "Nenhum arquivo selecionado.";
+
+
+                arquivoSelecionado = null;
+
+
+            } catch (error) {
+
+                console.error(
+                    "Erro ao enviar atividade:",
+                    error
+                );
+
+
+                mensagem.textContent =
+                    "Não foi possível enviar a atividade. Tente novamente.";
+
+
+                mensagem.className =
+                    "erro";
+
+            }
+
+
+            botao.disabled =
+                !arquivoSelecionado;
+
+
+            botao.textContent =
+                "✓ Enviar atividade";
+
         }
+
+
+        /*
+        ==========================================
+        CARREGAR ÚLTIMA ENTREGA
+        ==========================================
+        */
+
+        async function carregarUltimaEntrega() {
+
+            if (!usuarioAtual) {
+                return;
+            }
+
+
+            const {
+                data,
+                error
+            } = await supabaseClient
+                .from("submissions")
+                .select(
+                    "file_name, submitted_at"
+                )
+                .eq(
+                    "user_id",
+                    usuarioAtual.id
+                )
+                .eq(
+                    "lesson_id",
+                    LESSON_ID
+                )
+                .order(
+                    "submitted_at",
+                    {
+                        ascending: false
+                    }
+                )
+                .limit(1);
+
+
+            if (error) {
+
+                console.error(
+                    "Erro ao carregar entrega:",
+                    error
+                );
+
+                return;
+
+            }
+
+
+            if (data && data.length > 0) {
+
+                const entrega =
+                    data[0];
+
+
+                document.getElementById(
+                    "arquivoEnviado"
+                ).textContent =
+                    entrega.file_name;
+
+
+                document.getElementById(
+                    "ultimaEntrega"
+                ).style.display =
+                    "block";
+
+            }
+
+        }
+
+
+        /*
+        ==========================================
+        INICIAR
+        ==========================================
+        */
+
+        verificarUsuario();
 
     </script>
 
