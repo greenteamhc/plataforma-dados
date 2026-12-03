@@ -64,9 +64,11 @@
             pointer-events: none;
         }
 
+
         .pixel.soft {
             opacity: 0.25;
         }
+
 
         .pixel.green {
             background: #00A86B;
@@ -80,25 +82,30 @@
             left: 0;
         }
 
+
         .p2 {
             top: 98px;
             left: 18px;
         }
+
 
         .p3 {
             top: 116px;
             left: 36px;
         }
 
+
         .p4 {
             top: 134px;
             left: 18px;
         }
 
+
         .p5 {
             top: 80px;
             left: 54px;
         }
+
 
         .p6 {
             top: 152px;
@@ -111,25 +118,30 @@
             bottom: 70px;
         }
 
+
         .p8 {
             right: 18px;
             bottom: 88px;
         }
+
 
         .p9 {
             right: 36px;
             bottom: 106px;
         }
 
+
         .p10 {
             right: 18px;
             bottom: 124px;
         }
 
+
         .p11 {
             right: 54px;
             bottom: 70px;
         }
+
 
         .p12 {
             right: 0;
@@ -466,11 +478,9 @@
 
             padding: 25px;
 
-            text-align: center;
-
             margin-top: 22px;
 
-            margin-bottom: 18px;
+            text-align: center;
         }
 
 
@@ -497,13 +507,11 @@
 
             width: 100%;
 
-            max-width: 360px;
+            max-width: 500px;
 
             margin: 0 auto 15px;
 
             padding: 9px;
-
-            color: #CBD5E1;
 
             background: #07111F;
 
@@ -511,14 +519,16 @@
 
             border-radius: 7px;
 
-            font-size: 11px;
+            color: #CBD5E1;
 
-            cursor: pointer;
+            font-size: 12px;
         }
 
 
-        .file-input:hover {
-            border-color: #087CFF;
+        .file-input:disabled {
+            opacity: 0.55;
+
+            cursor: not-allowed;
         }
 
 
@@ -543,7 +553,7 @@
         }
 
 
-        .submit-button:hover {
+        .submit-button:hover:not(:disabled) {
             background: #0069D9;
 
             transform: translateY(-1px);
@@ -551,11 +561,11 @@
 
 
         .submit-button:disabled {
-            opacity: 0.65;
+            background: #334155;
 
             cursor: not-allowed;
 
-            transform: none;
+            opacity: 0.8;
         }
 
 
@@ -572,6 +582,8 @@
             font-size: 12px;
 
             color: #00C985;
+
+            line-height: 1.5;
         }
 
 
@@ -636,10 +648,19 @@
         }
 
 
-        .complete-button:hover {
+        .complete-button:hover:not(:disabled) {
             background: #0069D9;
 
             transform: translateY(-1px);
+        }
+
+
+        .complete-button:disabled {
+            background: #334155;
+
+            cursor: not-allowed;
+
+            opacity: 0.6;
         }
 
 
@@ -647,6 +668,8 @@
             background: #00A86B;
 
             cursor: default;
+
+            opacity: 1;
         }
 
 
@@ -720,13 +743,16 @@
                 grid-template-columns: 1fr;
             }
 
+
             .topics {
                 grid-template-columns: 1fr;
             }
 
+
             nav {
                 padding: 0 20px;
             }
+
 
             main {
                 padding-top: 25px;
@@ -741,10 +767,14 @@
                 font-size: 16px;
             }
 
+
             .header-card,
-            .card {
+            .card,
+            .submission-card,
+            .completion-card {
                 padding: 20px;
             }
+
 
             .header-card h1 {
                 font-size: 23px;
@@ -799,7 +829,6 @@
     </nav>
 
 
-
     <main>
 
 
@@ -811,7 +840,6 @@
         >
             ← Voltar para Trilha 2 — Lógica
         </a>
-
 
 
         <!-- CABEÇALHO -->
@@ -837,8 +865,7 @@
         </section>
 
 
-
-        <!-- CONTEÚDO DA AULA -->
+        <!-- CONTEÚDO -->
 
         <section class="card">
 
@@ -878,7 +905,6 @@
         </section>
 
 
-
         <!-- MATERIAIS -->
 
         <section class="card">
@@ -899,9 +925,11 @@
                         Slides da Trilha
                     </div>
 
+
                     <div class="material-description">
                         Material principal apresentado durante a Trilha 2 — Lógica.
                     </div>
+
 
                     <a
                         href="aula1-logica/TRILHA%202%20-%20L%C3%93GICA-1.pdf"
@@ -914,7 +942,6 @@
                 </div>
 
 
-
                 <!-- LIVRO -->
 
                 <div class="material">
@@ -923,9 +950,12 @@
                         Livro — Bases Matemáticas
                     </div>
 
+
                     <div class="material-description">
-                        Livro recomendado: Bases Matemáticas, de Armando Caputi e Daniel Miranda.
+                        Livro recomendado: Bases Matemáticas,
+                        de Armando Caputi e Daniel Miranda.
                     </div>
+
 
                     <a
                         href="aula1-logica/bases.pdf"
@@ -938,7 +968,6 @@
                 </div>
 
 
-
                 <!-- ATIVIDADE -->
 
                 <div class="material">
@@ -947,9 +976,12 @@
                         Atividade 1
                     </div>
 
+
                     <div class="material-description">
-                        Baixe o arquivo da atividade e realize os exercícios propostos.
+                        Baixe o arquivo da atividade e realize
+                        os exercícios propostos.
                     </div>
+
 
                     <a
                         href="aula1-logica/atv%201%20-%20E2.xlsx"
@@ -967,8 +999,9 @@
         </section>
 
 
-
-        <!-- ENTREGA DA ATIVIDADE -->
+        <!-- =========================
+             ENTREGA DA ATIVIDADE
+        ========================= -->
 
         <section class="submission-card">
 
@@ -980,6 +1013,7 @@
             <p>
                 Depois de realizar a atividade, envie o arquivo
                 preenchido para a equipe responsável.
+                Você poderá enviar somente uma vez.
             </p>
 
 
@@ -987,7 +1021,7 @@
                 type="file"
                 id="arquivoAtividade"
                 class="file-input"
-                accept=".xlsx,.xls,.pdf,.doc,.docx"
+                accept=".xlsx,.xls"
             >
 
 
@@ -1005,8 +1039,9 @@
         </section>
 
 
-
-        <!-- CONCLUSÃO -->
+        <!-- =========================
+             CONCLUSÃO
+        ========================= -->
 
         <section class="completion-card">
 
@@ -1016,8 +1051,9 @@
 
 
             <p>
-                Marque a aula como concluída para atualizar
-                seu progresso na plataforma.
+                Primeiro envie a atividade.
+                Depois, marque a aula como concluída
+                para atualizar seu progresso.
             </p>
 
 
@@ -1025,6 +1061,7 @@
                 id="completeButton"
                 class="complete-button"
                 type="button"
+                disabled
             >
                 Marcar como concluída
             </button>
@@ -1038,7 +1075,6 @@
     </main>
 
 
-
     <!-- FOOTER -->
 
     <footer>
@@ -1048,13 +1084,11 @@
     </footer>
 
 
-
     <!-- SUPABASE -->
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <script src="supabase.js"></script>
-
 
 
     <script>
@@ -1132,69 +1166,6 @@
         }
 
 
-
-        /* =========================
-           VERIFICAR CONCLUSÃO
-        ========================= */
-
-        async function verificarConclusao() {
-
-            const session =
-                await verificarSessao();
-
-
-            if (!session) return;
-
-
-            const {
-                data,
-                error
-            } = await supabaseClient
-                .from("progress")
-                .select("completed")
-                .eq(
-                    "user_id",
-                    session.user.id
-                )
-                .eq(
-                    "lesson_id",
-                    LESSON_ID
-                )
-                .maybeSingle();
-
-
-            if (error) {
-
-                console.error(
-                    "Erro ao verificar progresso:",
-                    error
-                );
-
-                return;
-
-            }
-
-
-            if (data && data.completed) {
-
-                completeButton.textContent =
-                    "✓ Aula concluída";
-
-                completeButton.classList.add(
-                    "completed"
-                );
-
-                completeButton.disabled = true;
-
-                status.textContent =
-                    "Esta aula já foi concluída.";
-
-            }
-
-        }
-
-
-
         /* =========================
            VERIFICAR ENTREGA
         ========================= */
@@ -1205,7 +1176,7 @@
                 await verificarSessao();
 
 
-            if (!session) return;
+            if (!session) return null;
 
 
             const {
@@ -1214,7 +1185,7 @@
             } = await supabaseClient
                 .from("submissions")
                 .select(
-                    "file_name, submitted_at"
+                    "id, file_name, file_path, submitted_at"
                 )
                 .eq(
                     "user_id",
@@ -1224,13 +1195,6 @@
                     "lesson_id",
                     LESSON_ID
                 )
-                .order(
-                    "submitted_at",
-                    {
-                        ascending: false
-                    }
-                )
-                .limit(1)
                 .maybeSingle();
 
 
@@ -1241,16 +1205,22 @@
                     error
                 );
 
-                return;
+                submissionStatus.textContent =
+                    "Não foi possível verificar sua entrega.";
+
+                submissionStatus.style.color =
+                    "#FF6B6B";
+
+                return null;
 
             }
 
 
             if (data) {
 
-                submissionStatus.textContent =
-                    "✓ Atividade já enviada: " +
-                    data.file_name;
+                arquivoInput.disabled = true;
+
+                enviarButton.disabled = true;
 
                 enviarButton.textContent =
                     "✓ Atividade enviada";
@@ -1259,10 +1229,25 @@
                     "submitted"
                 );
 
+
+                submissionStatus.textContent =
+                    "✓ Atividade já enviada: " +
+                    data.file_name;
+
+
+                /* LIBERA CONCLUSÃO */
+
+                completeButton.disabled = false;
+
+
+                return data;
+
             }
 
-        }
 
+            return null;
+
+        }
 
 
         /* =========================
@@ -1287,7 +1272,7 @@
                 if (!arquivo) {
 
                     submissionStatus.textContent =
-                        "Selecione o arquivo da atividade antes de enviar.";
+                        "Selecione o arquivo da atividade.";
 
                     submissionStatus.style.color =
                         "#FF6B6B";
@@ -1297,14 +1282,90 @@
                 }
 
 
+                /* =========================
+                   VERIFICAR SE JÁ ENVIOU
+                ========================= */
+
+                const {
+                    data: entregaExistente,
+                    error: erroConsulta
+                } = await supabaseClient
+                    .from("submissions")
+                    .select("id, file_name")
+                    .eq(
+                        "user_id",
+                        session.user.id
+                    )
+                    .eq(
+                        "lesson_id",
+                        LESSON_ID
+                    )
+                    .maybeSingle();
+
+
+                if (erroConsulta) {
+
+                    console.error(
+                        "Erro ao verificar entrega:",
+                        erroConsulta
+                    );
+
+                    submissionStatus.textContent =
+                        "Não foi possível verificar sua entrega.";
+
+                    submissionStatus.style.color =
+                        "#FF6B6B";
+
+                    return;
+
+                }
+
+
+                if (entregaExistente) {
+
+                    arquivoInput.disabled = true;
+
+                    enviarButton.disabled = true;
+
+                    enviarButton.textContent =
+                        "✓ Atividade enviada";
+
+                    enviarButton.classList.add(
+                        "submitted"
+                    );
+
+
+                    submissionStatus.textContent =
+                        "✓ Você já enviou esta atividade. Não é possível enviar outro arquivo.";
+
+
+                    submissionStatus.style.color =
+                        "#00C985";
+
+
+                    completeButton.disabled =
+                        false;
+
+
+                    return;
+
+                }
+
+
+                /* =========================
+                   DESABILITAR DURANTE ENVIO
+                ========================= */
+
                 enviarButton.disabled = true;
+
+                arquivoInput.disabled = true;
 
                 enviarButton.textContent =
                     "Enviando...";
 
 
                 submissionStatus.textContent =
-                    "Enviando arquivo...";
+                    "Enviando sua atividade...";
 
                 submissionStatus.style.color =
                     "#94A3B8";
@@ -1313,8 +1374,15 @@
                 try {
 
                     /* =========================
-                       NOME DO ARQUIVO
+                       CAMINHO DO ARQUIVO
                     ========================= */
+
+                    const extensao =
+                        arquivo.name
+                            .split(".")
+                            .pop()
+                            .toLowerCase();
+
 
                     const nomeSeguro =
                         arquivo.name
@@ -1324,12 +1392,14 @@
                             );
 
 
-                    /* =========================
-                       CAMINHO
-                    ========================= */
-
                     const caminho =
-                        `${session.user.id}/${LESSON_ID}/${Date.now()}_${nomeSeguro}`;
+                        session.user.id +
+                        "/" +
+                        LESSON_ID +
+                        "/" +
+                        Date.now() +
+                        "_" +
+                        nomeSeguro;
 
 
                     /* =========================
@@ -1345,11 +1415,8 @@
                             caminho,
                             arquivo,
                             {
-                                cacheControl:
-                                    "3600",
-
-                                upsert:
-                                    false
+                                cacheControl: "3600",
+                                upsert: false
                             }
                         );
 
@@ -1362,118 +1429,75 @@
 
 
                     /* =========================
-                       VERIFICAR ENTREGA ANTERIOR
+                       REGISTRAR ENTREGA
                     ========================= */
 
                     const {
-                        data:
-                            entregaAnterior,
-                        error:
-                            buscaError
+                        error: insertError
                     } = await supabaseClient
                         .from("submissions")
-                        .select("*")
-                        .eq(
-                            "user_id",
-                            session.user.id
-                        )
-                        .eq(
-                            "lesson_id",
-                            LESSON_ID
-                        )
-                        .order(
-                            "submitted_at",
-                            {
-                                ascending: false
-                            }
-                        )
-                        .limit(1)
-                        .maybeSingle();
+                        .insert({
+
+                            user_id:
+                                session.user.id,
+
+                            lesson_id:
+                                LESSON_ID,
+
+                            file_name:
+                                arquivo.name,
+
+                            file_path:
+                                caminho,
+
+                            submitted_at:
+                                new Date()
+                                    .toISOString()
+
+                        });
 
 
-                    if (buscaError) {
+                    if (insertError) {
 
-                        throw buscaError;
+                        /*
+                        Se o banco bloquear porque
+                        já existe uma entrega, não
+                        permitimos uma segunda entrega.
+                        */
 
-                    }
+                        if (
+                            insertError.code ===
+                            "23505"
+                        ) {
 
+                            submissionStatus.textContent =
+                                "✓ Esta atividade já foi enviada anteriormente.";
 
-                    /* =========================
-                       ATUALIZAR ENTREGA
-                    ========================= */
+                            submissionStatus.style.color =
+                                "#00C985";
 
-                    if (entregaAnterior) {
+                            arquivoInput.disabled =
+                                true;
 
-                        const {
-                            error:
-                                updateError
-                        } = await supabaseClient
-                            .from("submissions")
-                            .update({
+                            enviarButton.disabled =
+                                true;
 
-                                file_name:
-                                    arquivo.name,
+                            enviarButton.textContent =
+                                "✓ Atividade enviada";
 
-                                file_path:
-                                    caminho,
-
-                                submitted_at:
-                                    new Date()
-                                        .toISOString()
-
-                            })
-                            .eq(
-                                "id",
-                                entregaAnterior.id
+                            enviarButton.classList.add(
+                                "submitted"
                             );
 
+                            completeButton.disabled =
+                                false;
 
-                        if (updateError) {
-
-                            throw updateError;
-
-                        }
-
-                    }
-
-
-                    /* =========================
-                       NOVA ENTREGA
-                    ========================= */
-
-                    else {
-
-                        const {
-                            error:
-                                insertError
-                        } = await supabaseClient
-                            .from("submissions")
-                            .insert({
-
-                                user_id:
-                                    session.user.id,
-
-                                lesson_id:
-                                    LESSON_ID,
-
-                                file_name:
-                                    arquivo.name,
-
-                                file_path:
-                                    caminho,
-
-                                submitted_at:
-                                    new Date()
-                                        .toISOString()
-
-                            });
-
-
-                        if (insertError) {
-
-                            throw insertError;
+                            return;
 
                         }
+
+
+                        throw insertError;
 
                     }
 
@@ -1482,27 +1506,35 @@
                        SUCESSO
                     ========================= */
 
+                    enviarButton.textContent =
+                        "✓ Atividade enviada";
+
+                    enviarButton.classList.add(
+                        "submitted"
+                    );
+
+                    enviarButton.disabled =
+                        true;
+
+
+                    arquivoInput.disabled =
+                        true;
+
+
                     submissionStatus.textContent =
-                        "✓ Atividade enviada com sucesso!";
+                        "✓ Sua atividade foi enviada com sucesso. Não é possível substituir o arquivo.";
 
 
                     submissionStatus.style.color =
                         "#00C985";
 
 
-                    enviarButton.textContent =
-                        "✓ Atividade enviada";
+                    /*
+                    LIBERA O BOTÃO
+                    DE CONCLUSÃO
+                    */
 
-
-                    enviarButton.classList.add(
-                        "submitted"
-                    );
-
-
-                    arquivoInput.value = "";
-
-
-                    enviarButton.disabled =
+                    completeButton.disabled =
                         false;
 
 
@@ -1514,13 +1546,8 @@
                     );
 
 
-                    submissionStatus.textContent =
-                        "Não foi possível enviar a atividade: "
-                        + error.message;
-
-
-                    submissionStatus.style.color =
-                        "#FF6B6B";
+                    arquivoInput.disabled =
+                        false;
 
 
                     enviarButton.disabled =
@@ -1530,15 +1557,131 @@
                     enviarButton.textContent =
                         "✓ Enviar atividade";
 
+
+                    submissionStatus.textContent =
+                        "Não foi possível enviar a atividade. Tente novamente.";
+
+                    submissionStatus.style.color =
+                        "#FF6B6B";
+
                 }
 
             }
         );
 
 
+        /* =========================
+           VERIFICAR CONCLUSÃO
+        ========================= */
+
+        async function verificarConclusao() {
+
+            const session =
+                await verificarSessao();
+
+
+            if (!session) return;
+
+
+            /* PRIMEIRO VERIFICA SE EXISTE ENTREGA */
+
+            const {
+                data: entrega
+            } = await supabaseClient
+                .from("submissions")
+                .select("id")
+                .eq(
+                    "user_id",
+                    session.user.id
+                )
+                .eq(
+                    "lesson_id",
+                    LESSON_ID
+                )
+                .maybeSingle();
+
+
+            /*
+            SEM ENTREGA:
+            BOTÃO CONTINUA BLOQUEADO
+            */
+
+            if (!entrega) {
+
+                completeButton.disabled =
+                    true;
+
+                return;
+
+            }
+
+
+            /*
+            COM ENTREGA:
+            BOTÃO LIBERADO
+            */
+
+            completeButton.disabled =
+                false;
+
+
+            const {
+                data,
+                error
+            } = await supabaseClient
+                .from("progress")
+                .select(
+                    "completed"
+                )
+                .eq(
+                    "user_id",
+                    session.user.id
+                )
+                .eq(
+                    "lesson_id",
+                    LESSON_ID
+                )
+                .maybeSingle();
+
+
+            if (error) {
+
+                console.error(
+                    "Erro ao verificar progresso:",
+                    error
+                );
+
+                return;
+
+            }
+
+
+            if (
+                data &&
+                data.completed
+            ) {
+
+                completeButton.textContent =
+                    "✓ Aula concluída";
+
+                completeButton.classList.add(
+                    "completed"
+                );
+
+                completeButton.disabled =
+                    true;
+
+
+                status.textContent =
+                    "Esta aula já foi concluída.";
+
+            }
+
+        }
+
 
         /* =========================
-           MARCAR AULA COMO CONCLUÍDA
+           MARCAR COMO CONCLUÍDA
         ========================= */
 
         completeButton.addEventListener(
@@ -1550,6 +1693,39 @@
 
 
                 if (!session) return;
+
+
+                /*
+                GARANTIR QUE EXISTE ENTREGA
+                */
+
+                const {
+                    data: entrega
+                } = await supabaseClient
+                    .from("submissions")
+                    .select("id")
+                    .eq(
+                        "user_id",
+                        session.user.id
+                    )
+                    .eq(
+                        "lesson_id",
+                        LESSON_ID
+                    )
+                    .maybeSingle();
+
+
+                if (!entrega) {
+
+                    status.textContent =
+                        "Você precisa enviar a atividade antes de concluir a aula.";
+
+                    status.style.color =
+                        "#FF6B6B";
+
+                    return;
+
+                }
 
 
                 completeButton.disabled =
@@ -1623,18 +1799,34 @@
                 status.textContent =
                     "Seu progresso foi atualizado!";
 
+                status.style.color =
+                    "#00C985";
+
             }
         );
-
 
 
         /* =========================
            INICIALIZAÇÃO
         ========================= */
 
-        verificarConclusao();
+        async function iniciarPagina() {
 
-        verificarEntrega();
+            const session =
+                await verificarSessao();
+
+
+            if (!session) return;
+
+
+            await verificarEntrega();
+
+            await verificarConclusao();
+
+        }
+
+
+        iniciarPagina();
 
     </script>
 
