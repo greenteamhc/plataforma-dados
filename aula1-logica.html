@@ -449,10 +449,10 @@
 
 
         /* =========================
-           ATIVIDADE
+           ENTREGA
         ========================= */
 
-        .activity-card {
+        .submission-card {
             background:
                 linear-gradient(
                     135deg,
@@ -466,20 +466,22 @@
 
             padding: 25px;
 
+            text-align: center;
+
             margin-top: 22px;
 
             margin-bottom: 18px;
         }
 
 
-        .activity-card h2 {
+        .submission-card h2 {
             font-size: 18px;
 
             margin-bottom: 8px;
         }
 
 
-        .activity-card p {
+        .submission-card p {
             color: #94A3B8;
 
             font-size: 12px;
@@ -490,31 +492,86 @@
         }
 
 
-        .activity-button {
-            display: inline-block;
+        .file-input {
+            display: block;
 
-            padding: 10px 18px;
+            width: 100%;
+
+            max-width: 360px;
+
+            margin: 0 auto 15px;
+
+            padding: 9px;
+
+            color: #CBD5E1;
+
+            background: #07111F;
+
+            border: 1px solid #1E293B;
 
             border-radius: 7px;
+
+            font-size: 11px;
+
+            cursor: pointer;
+        }
+
+
+        .file-input:hover {
+            border-color: #087CFF;
+        }
+
+
+        .submit-button {
+            border: none;
 
             background: #087CFF;
 
             color: #FFFFFF;
 
-            text-decoration: none;
+            padding: 11px 20px;
+
+            border-radius: 7px;
 
             font-size: 12px;
 
             font-weight: 700;
 
+            cursor: pointer;
+
             transition: 0.2s;
         }
 
 
-        .activity-button:hover {
+        .submit-button:hover {
             background: #0069D9;
 
             transform: translateY(-1px);
+        }
+
+
+        .submit-button:disabled {
+            opacity: 0.65;
+
+            cursor: not-allowed;
+
+            transform: none;
+        }
+
+
+        .submit-button.submitted {
+            background: #00A86B;
+
+            cursor: default;
+        }
+
+
+        #submissionStatus {
+            margin-top: 12px;
+
+            font-size: 12px;
+
+            color: #00C985;
         }
 
 
@@ -685,8 +742,7 @@
             }
 
             .header-card,
-            .card,
-            .activity-card {
+            .card {
                 padding: 20px;
             }
 
@@ -768,13 +824,14 @@
 
 
             <h1>
-                Lógica
+                Fundamentos de Lógica
             </h1>
 
 
             <p>
-                Desenvolva seu raciocínio lógico e construa
-                uma base para programação, análise e resolução de problemas.
+                Desenvolva seu raciocínio lógico, organize seu
+                pensamento e aprenda a estruturar problemas de
+                forma clara para programação e análise de dados.
             </p>
 
         </section>
@@ -829,7 +886,6 @@
             <h2>
                 Materiais da aula
             </h2>
-
 
 
             <div class="materials">
@@ -896,7 +952,7 @@
                     </div>
 
                     <a
-                        href="aula1-logica/atv%201%20-%20T2.xlsx"
+                        href="aula1-logica/atv%201%20-%20E2.xlsx"
                         download
                         class="material-button"
                     >
@@ -914,74 +970,41 @@
 
         <!-- ENTREGA DA ATIVIDADE -->
 
-        <section class="activity-card">
+        <section class="submission-card">
 
             <h2>
                 Entrega da atividade
             </h2>
 
 
-            <p>
-                Depois de realizar a atividade, envie o arquivo preenchido
-                para que a equipe responsável possa visualizar sua entrega.
-            </p>
-
-
-            <a
-                href="atividade-aula1-logica.html"
-                class="activity-button"
-            >
-                Entregar atividade
-            </a>
-
-        </section>
-
-        <!-- =========================
-             ENTREGA DA ATIVIDADE
-        ========================= -->
-            
-        <section class="completion-card">
-        
-            <h2>
-                Entrega da atividade
-            </h2>
-        
             <p>
                 Depois de realizar a atividade, envie o arquivo
                 preenchido para a equipe responsável.
             </p>
-        
-        
+
+
             <input
                 type="file"
-                id="activityFile"
-                accept=".xlsx,.xls,.pdf"
-                style="
-                    display: block;
-                    width: 100%;
-                    max-width: 420px;
-                    margin: 0 auto 15px;
-                    padding: 10px;
-                    background: #07111F;
-                    border: 1px solid #1E293B;
-                    border-radius: 7px;
-                    color: #CBD5E1;
-                    font-size: 12px;
-                "
+                id="arquivoAtividade"
+                class="file-input"
+                accept=".xlsx,.xls,.pdf,.doc,.docx"
             >
-        
-        
+
+
             <button
-                id="submitActivityButton"
-                class="complete-button"
+                id="enviarAtividade"
+                class="submit-button"
+                type="button"
             >
                 ✓ Enviar atividade
             </button>
-        
-        
+
+
             <div id="submissionStatus"></div>
-        
+
         </section>
+
+
 
         <!-- CONCLUSÃO -->
 
@@ -1001,6 +1024,7 @@
             <button
                 id="completeButton"
                 class="complete-button"
+                type="button"
             >
                 Marcar como concluída
             </button>
@@ -1035,8 +1059,18 @@
 
     <script>
 
+        /* =========================
+           CONFIGURAÇÕES
+        ========================= */
+
         const LESSON_ID = "aula1-logica";
 
+        const BUCKET_NAME = "atividades";
+
+
+        /* =========================
+           ELEMENTOS
+        ========================= */
 
         const completeButton =
             document.getElementById(
@@ -1050,6 +1084,27 @@
             );
 
 
+        const arquivoInput =
+            document.getElementById(
+                "arquivoAtividade"
+            );
+
+
+        const enviarButton =
+            document.getElementById(
+                "enviarAtividade"
+            );
+
+
+        const submissionStatus =
+            document.getElementById(
+                "submissionStatus"
+            );
+
+
+        /* =========================
+           VERIFICAR SESSÃO
+        ========================= */
 
         async function verificarSessao() {
 
@@ -1077,6 +1132,10 @@
         }
 
 
+
+        /* =========================
+           VERIFICAR CONCLUSÃO
+        ========================= */
 
         async function verificarConclusao() {
 
@@ -1136,6 +1195,352 @@
 
 
 
+        /* =========================
+           VERIFICAR ENTREGA
+        ========================= */
+
+        async function verificarEntrega() {
+
+            const session =
+                await verificarSessao();
+
+
+            if (!session) return;
+
+
+            const {
+                data,
+                error
+            } = await supabaseClient
+                .from("submissions")
+                .select(
+                    "file_name, submitted_at"
+                )
+                .eq(
+                    "user_id",
+                    session.user.id
+                )
+                .eq(
+                    "lesson_id",
+                    LESSON_ID
+                )
+                .order(
+                    "submitted_at",
+                    {
+                        ascending: false
+                    }
+                )
+                .limit(1)
+                .maybeSingle();
+
+
+            if (error) {
+
+                console.error(
+                    "Erro ao verificar entrega:",
+                    error
+                );
+
+                return;
+
+            }
+
+
+            if (data) {
+
+                submissionStatus.textContent =
+                    "✓ Atividade já enviada: " +
+                    data.file_name;
+
+                enviarButton.textContent =
+                    "✓ Atividade enviada";
+
+                enviarButton.classList.add(
+                    "submitted"
+                );
+
+            }
+
+        }
+
+
+
+        /* =========================
+           ENVIAR ATIVIDADE
+        ========================= */
+
+        enviarButton.addEventListener(
+            "click",
+            async function () {
+
+                const session =
+                    await verificarSessao();
+
+
+                if (!session) return;
+
+
+                const arquivo =
+                    arquivoInput.files[0];
+
+
+                if (!arquivo) {
+
+                    submissionStatus.textContent =
+                        "Selecione o arquivo da atividade antes de enviar.";
+
+                    submissionStatus.style.color =
+                        "#FF6B6B";
+
+                    return;
+
+                }
+
+
+                enviarButton.disabled = true;
+
+                enviarButton.textContent =
+                    "Enviando...";
+
+
+                submissionStatus.textContent =
+                    "Enviando arquivo...";
+
+                submissionStatus.style.color =
+                    "#94A3B8";
+
+
+                try {
+
+                    /* =========================
+                       NOME DO ARQUIVO
+                    ========================= */
+
+                    const nomeSeguro =
+                        arquivo.name
+                            .replace(
+                                /[^a-zA-Z0-9._-]/g,
+                                "_"
+                            );
+
+
+                    /* =========================
+                       CAMINHO
+                    ========================= */
+
+                    const caminho =
+                        `${session.user.id}/${LESSON_ID}/${Date.now()}_${nomeSeguro}`;
+
+
+                    /* =========================
+                       UPLOAD
+                    ========================= */
+
+                    const {
+                        error: uploadError
+                    } = await supabaseClient
+                        .storage
+                        .from(BUCKET_NAME)
+                        .upload(
+                            caminho,
+                            arquivo,
+                            {
+                                cacheControl:
+                                    "3600",
+
+                                upsert:
+                                    false
+                            }
+                        );
+
+
+                    if (uploadError) {
+
+                        throw uploadError;
+
+                    }
+
+
+                    /* =========================
+                       VERIFICAR ENTREGA ANTERIOR
+                    ========================= */
+
+                    const {
+                        data:
+                            entregaAnterior,
+                        error:
+                            buscaError
+                    } = await supabaseClient
+                        .from("submissions")
+                        .select("*")
+                        .eq(
+                            "user_id",
+                            session.user.id
+                        )
+                        .eq(
+                            "lesson_id",
+                            LESSON_ID
+                        )
+                        .order(
+                            "submitted_at",
+                            {
+                                ascending: false
+                            }
+                        )
+                        .limit(1)
+                        .maybeSingle();
+
+
+                    if (buscaError) {
+
+                        throw buscaError;
+
+                    }
+
+
+                    /* =========================
+                       ATUALIZAR ENTREGA
+                    ========================= */
+
+                    if (entregaAnterior) {
+
+                        const {
+                            error:
+                                updateError
+                        } = await supabaseClient
+                            .from("submissions")
+                            .update({
+
+                                file_name:
+                                    arquivo.name,
+
+                                file_path:
+                                    caminho,
+
+                                submitted_at:
+                                    new Date()
+                                        .toISOString()
+
+                            })
+                            .eq(
+                                "id",
+                                entregaAnterior.id
+                            );
+
+
+                        if (updateError) {
+
+                            throw updateError;
+
+                        }
+
+                    }
+
+
+                    /* =========================
+                       NOVA ENTREGA
+                    ========================= */
+
+                    else {
+
+                        const {
+                            error:
+                                insertError
+                        } = await supabaseClient
+                            .from("submissions")
+                            .insert({
+
+                                user_id:
+                                    session.user.id,
+
+                                lesson_id:
+                                    LESSON_ID,
+
+                                file_name:
+                                    arquivo.name,
+
+                                file_path:
+                                    caminho,
+
+                                submitted_at:
+                                    new Date()
+                                        .toISOString()
+
+                            });
+
+
+                        if (insertError) {
+
+                            throw insertError;
+
+                        }
+
+                    }
+
+
+                    /* =========================
+                       SUCESSO
+                    ========================= */
+
+                    submissionStatus.textContent =
+                        "✓ Atividade enviada com sucesso!";
+
+
+                    submissionStatus.style.color =
+                        "#00C985";
+
+
+                    enviarButton.textContent =
+                        "✓ Atividade enviada";
+
+
+                    enviarButton.classList.add(
+                        "submitted"
+                    );
+
+
+                    arquivoInput.value = "";
+
+
+                    enviarButton.disabled =
+                        false;
+
+
+                } catch (error) {
+
+                    console.error(
+                        "Erro ao enviar atividade:",
+                        error
+                    );
+
+
+                    submissionStatus.textContent =
+                        "Não foi possível enviar a atividade: "
+                        + error.message;
+
+
+                    submissionStatus.style.color =
+                        "#FF6B6B";
+
+
+                    enviarButton.disabled =
+                        false;
+
+
+                    enviarButton.textContent =
+                        "✓ Enviar atividade";
+
+                }
+
+            }
+        );
+
+
+
+        /* =========================
+           MARCAR AULA COMO CONCLUÍDA
+        ========================= */
+
         completeButton.addEventListener(
             "click",
             async function () {
@@ -1147,7 +1552,8 @@
                 if (!session) return;
 
 
-                completeButton.disabled = true;
+                completeButton.disabled =
+                    true;
 
 
                 const {
@@ -1156,6 +1562,7 @@
                     .from("progress")
                     .upsert(
                         {
+
                             user_id:
                                 session.user.id,
 
@@ -1166,10 +1573,13 @@
                                 true,
 
                             completed_at:
-                                new Date().toISOString(),
+                                new Date()
+                                    .toISOString(),
 
                             updated_at:
-                                new Date().toISOString()
+                                new Date()
+                                    .toISOString()
+
                         },
                         {
                             onConflict:
@@ -1185,11 +1595,13 @@
                         error
                     );
 
+
                     status.textContent =
                         "Não foi possível salvar o progresso.";
 
                     status.style.color =
                         "#FF6B6B";
+
 
                     completeButton.disabled =
                         false;
@@ -1202,9 +1614,11 @@
                 completeButton.textContent =
                     "✓ Aula concluída";
 
+
                 completeButton.classList.add(
                     "completed"
                 );
+
 
                 status.textContent =
                     "Seu progresso foi atualizado!";
@@ -1214,7 +1628,13 @@
 
 
 
+        /* =========================
+           INICIALIZAÇÃO
+        ========================= */
+
         verificarConclusao();
+
+        verificarEntrega();
 
     </script>
 
